@@ -39,6 +39,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 * **ポップアップブロッカーの無効化（試験的）**: 「twitter画像原寸ボタン」など、1クリックで複数の画像を新しいタブで開くタイプの拡張機能に対応します（設定の「試験的」タブでON・要再起動）。
 * **Grokカラム**: 「ファイル」→「新規カラムを追加」から Grok を専用カラムとして追加できます。
 * **リストURLの取得**: リスト上の右クリックメニューから「リストのURLをコピー」「このリストを新規カラムで開く」が行えます。また、リスト一覧から個別のリストを開いた場合は、そのリストが履歴の起点になり、ESCや「戻る」で一覧まで戻ってしまうことがなくなります。
+* **不具合の報告**: 「ヘルプ」→「不具合を報告...」から、問題の内容とご利用環境（バージョン・OS・WebView2など）を開発者へ直接送信できます。送信される情報は送信前に確認でき、連続送信は自動で制限されます。
 
 ## 🖥️ 動作要件
 * Windows 10 / 11
@@ -49,7 +50,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 ## 🚀 使い方
 
 ### ダウンロード
-* [v1.54.2(2026.09.19)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.0(2026.12.17)](https://github.com/mashersan/XColumn/releases)
 ### 基本操作
 1.  `XColumn.exe` を実行します。
 2.  **プロファイル**: 必要に応じて「新規」ボタンでプロファイルを作成します（デフォルトでも使用可能です）。
@@ -94,6 +95,13 @@ Chromeウェブストアの拡張機能をXColumnで使用するには、以下�
 5.  ビルドして実行します。
 
 ## 更新履歴
+### v1.55.0 (2026/12/17)
+- ✨ 機能追加: 「ヘルプ」→「不具合を報告...」を追加しました。問題の内容（必須）・再現手順・連絡先（任意）を記入して、開発者へ直接送信できます。XColumnのバージョン・OS・WebView2・ディスプレイ構成などの環境情報は自動で添付され、送信前に内容を確認できます。いたずらや誤操作による連続送信を防ぐため、送信は10分間隔・24時間あたり3回までに制限され、同じ内容は再送信できません。
+- ✨ 機能追加: 不具合の報告に「画面構造の診断情報」を自動で添付するようにしました（既定ON・送信前にOFF可）。X側の仕様変更で機能が効かなくなった原因を特定するためのもので、URLのユーザー名は伏せ字にし、ポストの本文や表示名は収集しません。設定情報（カラム構成など）の添付は任意です（既定OFF）。
+- 🐛 バグ修正: X が段階的に切り替えを進めている新しいWeb版になったアカウントで、「左側メニューの非表示」「リストヘッダーの簡略化」「右サイドバーの非表示」が機能しない問題を修正しました。従来版・新しいWeb版のどちらでも動作します。
+- 🐛 バグ修正: 新しいWeb版になったアカウントで、「新規カラムを追加」→「リスト(一覧)」を選んでもリスト一覧が表示されない問題を修正しました。
+- ⚠ 既知の問題: 新しいWeb版になったアカウントでは、NGワード、RT・リプライの非表示、画像サイズの変更、絶対時刻表示など、ポスト単位で動作する一部の機能が正しく動作しない場合があります。順次対応予定です。お気づきの点は「不具合を報告...」からお知らせください。
+
 ### v1.54.2 (2026/09/19)
 - 🐛 バグ修正: 特に操作していないのに、ステータス表示が「不安定（API制限中）」になる問題を修正しました。サーバー状態の確認はログインしていない状態でAPIサーバーへ接続しているため、このとき返る429はご利用中のアカウントのAPI残数とは無関係でした。今後は、実際にカラムがAPI制限で停止・休止している場合のみ「API制限中」と表示します。
 - 🐛 バグ修正: 通知件数の取得など、タイムラインの取得とは関係のない補助的な通信でAPI制限(429)が返ったときにも、カラムが自動休止してしまう場合があった問題を修正しました。自動休止の判定は、各カラムの主タイムライン（ホーム・リスト・検索など）の通信のみを対象とします。
@@ -212,6 +220,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 * **Disable Popup Blocker (Experimental)**: Supports extensions that open multiple images in new tabs with a single click, such as the "twitter image original-size button" (enable in the "Experimental" tab in Settings; restart required).
 * **Grok Column**: Add Grok as a dedicated column from "File" -> "Add New Column".
 * **Get List URLs**: Right-click on a list to use "Copy list URL" and "Open this list in a new column". Also, when you open an individual list from the list index, that list becomes the starting point of the history, so ESC or "Back" no longer takes you all the way back to the index.
+* **Report a Bug**: From "Help" -> "Report a Bug...", send a description of the problem together with your environment (version, OS, WebView2, etc.) directly to the developer. You can review what will be sent beforehand, and repeated submissions are limited automatically.
 
 ## 🖥️ System Requirements
 * Windows 10 / 11
@@ -222,7 +231,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 ## 🚀 How to Use
 
 ### Download
-* [v1.54.2(2026.09.19)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.0(2026.12.17)](https://github.com/mashersan/XColumn/releases)
 ### Basic Operations
 1.  Run `XColumn.exe`.
 2.  **Profiles**: Create a new profile with the "New" button if needed (the Default profile is also available).
@@ -267,6 +276,13 @@ To use Chrome Web Store extensions in XColumn, add them using one of the followi
 5.  Build and run.
 
 ## Update History
+### v1.55.0 (2026/12/17)
+- ✨ Feature: Added "Help" -> "Report a Bug...". Enter a description of the problem (required), steps to reproduce and contact info (optional), and send it directly to the developer. Environment information such as the XColumn version, OS, WebView2 and display configuration is attached automatically, and you can review it before sending. To prevent spam and accidental repeats, reports are limited to one every 10 minutes and three per 24 hours, and the same content cannot be sent twice.
+- ✨ Feature: Bug reports now automatically include "page structure diagnostics" (ON by default; can be turned off before sending). This helps identify why a feature stopped working after a change on X's side. Usernames in URLs are masked, and post text and display names are not collected. Attaching your settings (column layout, etc.) is optional (OFF by default).
+- 🐛 Bug fix: Fixed an issue where "Hide left menu", "Simplify list header" and "Hide right sidebar" did not work for accounts that have been moved to the new X web app, which X is rolling out gradually. These options now work on both the previous and the new web app.
+- 🐛 Bug fix: Fixed an issue where choosing "Add New Column" -> "List(automatic transition)" did not open the list index for accounts on the new X web app.
+- ⚠ Known issue: For accounts on the new X web app, some features that work on individual posts, such as Muted Words, Hide RT/Replies, image size, and absolute time display, may not work correctly. We plan to address these step by step. Please let us know via "Report a Bug...".
+
 ### v1.54.2 (2026/09/19)
 - 🐛 Bug fix: Fixed an issue where the status indicator showed "Unstable (API limited)" even when you were not doing anything. The server status check connects to the API server without logging in, so a 429 returned there had nothing to do with your account's remaining quota. "API limited" is now shown only when a column is actually paused or suspended by a rate limit.
 - 🐛 Bug fix: Fixed an issue where a column could auto-suspend when a rate limit (429) was returned for auxiliary requests unrelated to loading the timeline, such as fetching the notification count. Auto-suspend is now triggered only by each column's main timeline requests (Home, Lists, Search, etc.).
