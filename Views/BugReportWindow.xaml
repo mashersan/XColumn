@@ -1,0 +1,82 @@
+﻿<Window x:Class="XColumn.Views.BugReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:p="clr-namespace:XColumn.Properties"
+        Title="{x:Static p:Resources.BugReport_Title}"
+        Width="560" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{StaticResource DefaultWindowStyle}"
+        Background="{DynamicResource SystemControlPageBackgroundChromeLowBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- 説明 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 種類 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 内容 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 再現手順 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 連絡先 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 添付/プレビュー -->
+            <RowDefinition Height="Auto"/>
+            <!-- ステータス -->
+            <RowDefinition Height="Auto"/>
+            <!-- ボタン -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{x:Static p:Resources.BugReport_Intro}" TextWrapping="Wrap"
+                   Foreground="{DynamicResource SystemControlPageTextBaseHighBrush}" Margin="0,0,0,14"/>
+
+        <ComboBox Grid.Row="1" x:Name="CategoryCombo" Width="200" HorizontalAlignment="Left" Margin="0,0,0,12"
+                  ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Category}" SelectedIndex="0">
+            <ComboBoxItem Content="{x:Static p:Resources.BugReport_Category_Bug}" Tag="Bug"/>
+            <ComboBoxItem Content="{x:Static p:Resources.BugReport_Category_Request}" Tag="Request"/>
+            <ComboBoxItem Content="{x:Static p:Resources.BugReport_Category_Other}" Tag="Other"/>
+        </ComboBox>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBox x:Name="DescriptionBox" Height="130" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Description}"
+                     ui:ControlHelper.PlaceholderText="{x:Static p:Resources.BugReport_Description_Placeholder}"
+                     TextChanged="Input_TextChanged"/>
+            <TextBlock x:Name="CharCountText" HorizontalAlignment="Right" FontSize="12" Margin="0,2,0,0"
+                       Foreground="{DynamicResource SystemControlPageTextBaseMediumBrush}"/>
+        </StackPanel>
+
+        <TextBox Grid.Row="3" x:Name="StepsBox" Height="80" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" Margin="0,0,0,12"
+                 ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Steps}"
+                 ui:ControlHelper.PlaceholderText="{x:Static p:Resources.BugReport_Steps_Placeholder}"
+                 TextChanged="Input_TextChanged"/>
+
+        <TextBox Grid.Row="4" x:Name="ContactBox" Margin="0,0,0,12"
+                 ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Contact}"
+                 ui:ControlHelper.PlaceholderText="{x:Static p:Resources.BugReport_Contact_Placeholder}"/>
+
+        <StackPanel Grid.Row="5" Margin="0,0,0,8">
+            <CheckBox x:Name="AttachDomCheck" Content="{x:Static p:Resources.BugReport_AttachDom}" IsChecked="True" Margin="0,0,0,4"/>
+            <CheckBox x:Name="AttachSettingsCheck" Content="{x:Static p:Resources.BugReport_AttachSettings}"/>
+            <Expander Header="{x:Static p:Resources.BugReport_Preview}" Margin="0,8,0,0">
+                <TextBox x:Name="PreviewBox" IsReadOnly="True" Height="160" FontFamily="Consolas" FontSize="12"
+                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0"/>
+            </Expander>
+        </StackPanel>
+
+        <TextBlock Grid.Row="6" x:Name="StatusText" TextWrapping="Wrap" Margin="0,6,0,0"
+                   Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}" Visibility="Collapsed"/>
+
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <ui:ProgressRing x:Name="SendingRing" Width="20" Height="20" Margin="0,0,12,0" IsActive="False"/>
+            <Button x:Name="SendButton" Content="{x:Static p:Resources.BugReport_Send}" Width="110" Height="34"
+                    Style="{StaticResource AccentButtonStyle}" Click="Send_Click" IsEnabled="False"/>
+            <Button Content="{x:Static p:Resources.Common_Cancel}" Width="110" Height="34" Margin="10,0,0,0"
+                    IsCancel="True" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

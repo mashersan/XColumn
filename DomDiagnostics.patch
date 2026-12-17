@@ -1,0 +1,424 @@
+diff --git a/Properties/Resources.Designer.cs b/Properties/Resources.Designer.cs
+index fd6d2a7..77b5e27 100644
+--- a/Properties/Resources.Designer.cs
++++ b/Properties/Resources.Designer.cs
+@@ -3048,5 +3048,23 @@ namespace XColumn.Properties {
+                 return ResourceManager.GetString("BugReport_Msg_Failed", resourceCulture);
+             }
+         }
++        
++        /// <summary>
++        ///   画面構造の診断情報を添付する（推奨・ユーザー名や投稿内容は含みません） に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_AttachDom {
++            get {
++                return ResourceManager.GetString("BugReport_AttachDom", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   画面構造の診断 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_DomSection {
++            get {
++                return ResourceManager.GetString("BugReport_DomSection", resourceCulture);
++            }
++        }
+     }
+ }
+diff --git a/Properties/Resources.en.resx b/Properties/Resources.en.resx
+index da4e399..e60d4c3 100644
+--- a/Properties/Resources.en.resx
++++ b/Properties/Resources.en.resx
+@@ -1146,4 +1146,10 @@ Please do not include personal information such as account names or passwords.</
+   <data name="BugReport_Msg_Failed" xml:space="preserve">
+     <value>Failed to send. Please check your network connection.</value>
+   </data>
++  <data name="BugReport_AttachDom" xml:space="preserve">
++    <value>Attach page structure diagnostics (recommended; no usernames or post content)</value>
++  </data>
++  <data name="BugReport_DomSection" xml:space="preserve">
++    <value>Page structure diagnostics</value>
++  </data>
+ </root>
+\ No newline at end of file
+diff --git a/Properties/Resources.resx b/Properties/Resources.resx
+index cf275d6..a50f876 100644
+--- a/Properties/Resources.resx
++++ b/Properties/Resources.resx
+@@ -1145,4 +1145,10 @@ X のAPI制限(429)に陥りにくくなるかもしれません。</value>
+   <data name="BugReport_Msg_Failed" xml:space="preserve">
+     <value>送信に失敗しました。ネットワーク接続を確認してください。</value>
+   </data>
++  <data name="BugReport_AttachDom" xml:space="preserve">
++    <value>画面構造の診断情報を添付する（推奨・ユーザー名や投稿内容は含みません）</value>
++  </data>
++  <data name="BugReport_DomSection" xml:space="preserve">
++    <value>画面構造の診断</value>
++  </data>
+ </root>
+\ No newline at end of file
+diff --git a/Scripts/ScriptDefinitions.cs b/Scripts/ScriptDefinitions.cs
+index fa6a3d2..6713590 100644
+--- a/Scripts/ScriptDefinitions.cs
++++ b/Scripts/ScriptDefinitions.cs
+@@ -938,6 +938,86 @@ namespace XColumn.Scripts
+             })();
+         ";
+ 
++        /// <summary>
++        /// バグ報告用のDOM診断スクリプト。XColumnが依存しているセレクタの有無と、
++        /// ページ上の data-testid・ナビゲーションリンクの一覧をJSON文字列で返します。
++        /// 個人情報を送らないよう、URLのユーザー名部分は {user} に置換し、
++        /// 表示名や投稿本文などのテキストは一切収集しません。
++        /// </summary>
++        public const string ScriptCollectDomDiagnostics = @"
++            (function() {
++                const RESERVED = new Set(['home','explore','notifications','messages','i','settings','search',
++                    'compose','jobs','premium_sign_up','communities','bookmarks','grok','lists','hashtag','logout']);
++
++                // URLのユーザー名部分をマスクする（/someone/lists → /{user}/lists）
++                const maskHref = (h) => {
++                    if (!h) return '';
++                    try {
++                        const u = new URL(h, location.origin);
++                        if (u.origin !== location.origin) return u.origin;
++                        const p = u.pathname.split('/');
++                        if (p[1] && !RESERVED.has(p[1].toLowerCase())) p[1] = '{user}';
++                        return p.join('/');
++                    } catch (e) { return ''; }
++                };
++                const q = (s) => { try { return document.querySelectorAll(s).length; } catch (e) { return -1; } };
++
++                // XColumnが現在依存しているセレクタ（0なら新UIで外れている可能性）
++                const checks = {
++                    bannerHeader:     q('header[role=""banner""]'),
++                    mainRole:         q('main[role=""main""]'),
++                    primaryColumn:    q('[data-testid=""primaryColumn""]'),
++                    sidebarColumn:    q('[data-testid=""sidebarColumn""]'),
++                    profileLink:      q('a[data-testid=""AppTabBar_Profile_Link""]'),
++                    listsLink:        q('a[data-testid=""AppTabBar_Lists_Link""]'),
++                    accountSwitcher:  q('[data-testid=""SideNav_AccountSwitcher_Badge""]'),
++                    editListButton:   q('[data-testid=""editListButton""]'),
++                    membersLink:      q('a[href$=""/members""]'),
++                    backButton:       q('[data-testid=""app-bar-back-button""]'),
++                    cellInnerDiv:     q('[data-testid=""cellInnerDiv""]'),
++                    tweet:            q('article[data-testid=""tweet""]'),
++                    socialContext:    q('[data-testid=""socialContext""]'),
++                    videoPlayer:      q('[data-testid=""videoPlayer""]')
++                };
++
++                const landmarks = {
++                    header: q('header'), nav: q('nav'), main: q('main'), aside: q('aside'),
++                    roleBanner: q('[role=""banner""]'), roleNavigation: q('[role=""navigation""]'),
++                    roleMain: q('[role=""main""]'), roleComplementary: q('[role=""complementary""]')
++                };
++
++                const navLinks = [...document.querySelectorAll('nav a[href], header a[href], aside a[href], [role=""navigation""] a[href]')]
++                    .slice(0, 60)
++                    .map(a => ({ href: maskHref(a.getAttribute('href')), tid: a.dataset.testid || '' }));
++
++                // testidにユーザー名が含まれる場合（UserAvatar-Container-xxx 等）は {user} に置換
++                const names = new Set();
++                document.querySelectorAll('a[href]').forEach(a => {
++                    const m = (a.getAttribute('href') || '').match(/^\/([A-Za-z0-9_]{4,15})(?:\/|$)/);
++                    if (m && !RESERVED.has(m[1].toLowerCase())) names.add(m[1]);
++                });
++                const maskTid = (t) => {
++                    let r = t.replace(/^(UserAvatar-Container-).+$/, '$1{user}');
++                    names.forEach(n => { r = r.split(n).join('{user}'); });
++                    return r;
++                };
++                const testids = [...new Set([...document.querySelectorAll('[data-testid]')].map(e => maskTid(e.dataset.testid)))]
++                    .filter(t => !/\d{6,}/.test(t))   // ID入りのtestidは除外
++                    .slice(0, 400);
++
++                return JSON.stringify({
++                    url: maskHref(location.href),
++                    reactRoot: !!document.getElementById('react-root'),
++                    nextData: !!document.getElementById('__NEXT_DATA__'),
++                    bodyClass: (document.body && document.body.className || '').toString().slice(0, 200),
++                    checks: checks,
++                    landmarks: landmarks,
++                    navLinks: navLinks,
++                    testids: testids
++                });
++            })();
++        ";
++
+         /// <summary>動画の自動再生を強力にブロックするスクリプト（直近のユーザー操作がない play() を拒否）。</summary>
+         public const string ScriptDisableVideoAutoplay = @"
+             (function() {
+diff --git a/Services/BugReportService.cs b/Services/BugReportService.cs
+index 8c630ed..10e6e9d 100644
+--- a/Services/BugReportService.cs
++++ b/Services/BugReportService.cs
+@@ -24,12 +24,16 @@ namespace XColumn.Services
+     /// <param name="EnabledExtensionCount">有効な拡張機能の数。</param>
+     /// <param name="DpiScale">メインウィンドウの DPI スケール（1.0 = 100%）。</param>
+     /// <param name="SettingsJson">添付用の設定JSON（ユーザーが添付を選んだ時のみ送信）。</param>
++    /// <param name="DomDiagnosticsJson">各カラムのDOM診断結果JSON（ユーザー名はマスク済み）。</param>
++    /// <param name="DomSummary">DOM診断の要約（依存セレクタが見つからなかったカラムの一覧）。</param>
+     public sealed record BugReportContext(
+         string ActiveProfile,
+         int ColumnCount,
+         int EnabledExtensionCount,
+         double DpiScale,
+-        string SettingsJson);
++        string SettingsJson,
++        string DomDiagnosticsJson,
++        string DomSummary);
+ 
+     /// <summary>
+     /// 送信結果。
+@@ -177,10 +181,11 @@ namespace XColumn.Services
+         /// <param name="steps">再現手順（任意）。</param>
+         /// <param name="contact">連絡先（任意）。</param>
+         /// <param name="attachSettings">設定JSONを添付するか。</param>
++        /// <param name="attachDom">画面構造(DOM)の診断情報を添付するか。</param>
+         /// <param name="ctx">MainWindow から渡された情報。</param>
+         public static async Task<(BugReportResult result, TimeSpan wait)> SendAsync(
+             string categoryKey, string description, string steps, string contact,
+-            bool attachSettings, BugReportContext ctx)
++            bool attachSettings, bool attachDom, BugReportContext ctx)
+         {
+             // 二重送信防止（ボタン連打で並行実行されないように）
+             if (Interlocked.Exchange(ref _sending, 1) == 1)
+@@ -221,6 +226,15 @@ namespace XColumn.Services
+                         ["inline"] = true
+                     });
+                 }
++                if (attachDom && !string.IsNullOrWhiteSpace(ctx.DomSummary))
++                {
++                    fields.Add(new JsonObject
++                    {
++                        ["name"] = "DOM診断",
++                        ["value"] = Truncate(ctx.DomSummary, 1000),
++                        ["inline"] = false
++                    });
++                }
+                 if (!string.IsNullOrWhiteSpace(steps))
+                 {
+                     fields.Add(new JsonObject
+@@ -273,6 +287,13 @@ namespace XColumn.Services
+                     form.Add(fileContent, "files[0]", $"XColumn_Settings_{DateTime.Now:yyyyMMdd_HHmmss}.json");
+                 }
+ 
++                if (attachDom && !string.IsNullOrEmpty(ctx.DomDiagnosticsJson))
++                {
++                    var domContent = new ByteArrayContent(Encoding.UTF8.GetBytes(ctx.DomDiagnosticsJson));
++                    domContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
++                    form.Add(domContent, "files[1]", $"XColumn_DomDiagnostics_{DateTime.Now:yyyyMMdd_HHmmss}.json");
++                }
++
+                 // ---- 送信 ----
+                 using var res = await _client.PostAsync(webhookUrl, form).ConfigureAwait(false);
+ 
+diff --git a/Views/BugReportWindow.xaml b/Views/BugReportWindow.xaml
+index 254a764..82aee6c 100644
+--- a/Views/BugReportWindow.xaml
++++ b/Views/BugReportWindow.xaml
+@@ -60,6 +60,7 @@
+                  ui:ControlHelper.PlaceholderText="{x:Static p:Resources.BugReport_Contact_Placeholder}"/>
+ 
+         <StackPanel Grid.Row="5" Margin="0,0,0,8">
++            <CheckBox x:Name="AttachDomCheck" Content="{x:Static p:Resources.BugReport_AttachDom}" IsChecked="True" Margin="0,0,0,4"/>
+             <CheckBox x:Name="AttachSettingsCheck" Content="{x:Static p:Resources.BugReport_AttachSettings}"/>
+             <Expander Header="{x:Static p:Resources.BugReport_Preview}" Margin="0,8,0,0">
+                 <TextBox x:Name="PreviewBox" IsReadOnly="True" Height="160" FontFamily="Consolas" FontSize="12"
+diff --git a/Views/BugReportWindow.xaml.cs b/Views/BugReportWindow.xaml.cs
+index 677ba5e..f94f4dd 100644
+--- a/Views/BugReportWindow.xaml.cs
++++ b/Views/BugReportWindow.xaml.cs
+@@ -56,8 +56,20 @@ namespace XColumn.Views
+             var sb = new StringBuilder();
+             foreach (var kv in BugReportService.CollectEnvironment(_context))
+                 sb.AppendLine($"{kv.Key}: {kv.Value}");
++
++            // DOM診断の要約（添付ファイルの中身は data-testid やリンク先などの構造情報のみ）
++            sb.AppendLine();
++            sb.AppendLine($"[{Properties.Resources.BugReport_DomSection}]");
++            sb.AppendLine(string.IsNullOrWhiteSpace(_context.DomSummary) ? "-" : _context.DomSummary);
+             PreviewBox.Text = sb.ToString();
+ 
++            // 診断情報が取れなかった場合（Xのカラムが無い等）は添付チェックを無効化
++            if (string.IsNullOrEmpty(_context.DomDiagnosticsJson))
++            {
++                AttachDomCheck.IsChecked = false;
++                AttachDomCheck.IsEnabled = false;
++            }
++
+             UpdateSendState();
+             _waitTimer.Start();
+             DescriptionBox.Focus();
+@@ -89,6 +101,7 @@ namespace XColumn.Views
+                     StepsBox.Text,
+                     ContactBox.Text,
+                     AttachSettingsCheck.IsChecked == true,
++                    AttachDomCheck.IsChecked == true,
+                     _context);
+ 
+                 if (result == BugReportResult.Success)
+@@ -186,6 +199,7 @@ namespace XColumn.Views
+             ContactBox.IsReadOnly = busy;
+             CategoryCombo.IsEnabled = !busy;
+             AttachSettingsCheck.IsEnabled = !busy;
++            AttachDomCheck.IsEnabled = !busy && !string.IsNullOrEmpty(_context.DomDiagnosticsJson);
+         }
+ 
+         private void ShowStatus(string message)
+diff --git a/Views/MainWindow.Debug.cs b/Views/MainWindow.Debug.cs
+index 47b04eb..42bd502 100644
+--- a/Views/MainWindow.Debug.cs
++++ b/Views/MainWindow.Debug.cs
+@@ -1,11 +1,14 @@
+ ﻿using System.IO;
+ using System.Reflection;
+ using System.Text.Json;
++using System.Text.Json.Nodes;
+ using System.Text.Encodings.Web;
+ using System.Text.Unicode;
+ using System.Windows;
+ using Microsoft.Web.WebView2.Core;
++using XColumn.Helpers;
+ using XColumn.Models;
++using XColumn.Scripts;
+ using XColumn.Services;
+ 
+ namespace XColumn.Views
+@@ -103,10 +106,14 @@ namespace XColumn.Views
+ 
+         /// <summary>
+         /// 「不具合を報告」メニュークリック時の処理。
+-        /// 環境情報と（任意添付用の）設定JSONを用意して、バグ報告ウィンドウを表示します。
++        /// 環境情報・DOM診断・（任意添付用の）設定JSONを用意して、バグ報告ウィンドウを表示します。
+         /// </summary>
+-        private void BugReport_Click(object sender, RoutedEventArgs e)
++        private async void BugReport_Click(object sender, RoutedEventArgs e)
+         {
++            // 診断収集中にメニューを連打されても多重に開かないようにする
++            if (_isOpeningBugReport) return;
++            _isOpeningBugReport = true;
++
+             try
+             {
+                 // ExportDebugInfo_Click と同じく、現在のUI状態から設定値を構築する
+@@ -122,12 +129,17 @@ namespace XColumn.Views
+ 
+                 double dpiScale = System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleX;
+ 
++                // 各カラムの画面構造を診断（X側のUI変更でセレクタが外れていないかの調査用）
++                var (domJson, domSummary) = await CollectDomDiagnosticsAsync();
++
+                 var ctx = new BugReportContext(
+                     ActiveProfile: _activeProfileName,
+                     ColumnCount: currentSettings.Columns.Count,
+                     EnabledExtensionCount: currentSettings.Extensions.Count(x => x.IsEnabled),
+                     DpiScale: dpiScale,
+-                    SettingsJson: settingsJson);
++                    SettingsJson: settingsJson,
++                    DomDiagnosticsJson: domJson,
++                    DomSummary: domSummary);
+ 
+                 var dlg = new BugReportWindow(ctx) { Owner = this };
+                 dlg.ShowDialog();
+@@ -140,6 +152,97 @@ namespace XColumn.Views
+                     MessageBoxButton.OK,
+                     MessageBoxImage.Error);
+             }
++            finally
++            {
++                _isOpeningBugReport = false;
++            }
++        }
++
++        /// <summary>バグ報告ウィンドウを準備中かどうか（多重起動防止）。</summary>
++        private bool _isOpeningBugReport = false;
++
++        /// <summary>
++        /// 開いている X のカラム（最大10件）で DOM 診断スクリプトを実行し、
++        /// 結果のJSONと要約文字列を返します。休止中・X以外のカラム・3秒以内に応答しなかったカラムはスキップします。
++        /// </summary>
++        /// <returns>(診断結果JSON, 要約)。対象カラムが無い場合は両方とも空文字。</returns>
++        private async Task<(string json, string summary)> CollectDomDiagnosticsAsync()
++        {
++            // 要約に載せる「XColumnが依存している主要セレクタ」
++            string[] coreKeys = { "bannerHeader", "primaryColumn", "profileLink", "cellInnerDiv" };
++            string[] listKeys = { "editListButton", "membersLink", "backButton" };
++
++            var results = new JsonArray();
++            var summary = new List<string>();
++
++            // 対象カラムのスクリプトを並列実行し、全体で最大3秒だけ待つ
++            var jobs = new List<(int index, Task<string> task)>();
++            int index = 0;
++            foreach (var col in Columns.ToList())
++            {
++                index++;
++                if (index > 10) break;
++
++                var core = col.AssociatedWebView?.CoreWebView2;
++                if (core == null || col.IsSuspended) continue;
++
++                string src = core.Source ?? "";
++                if (!(src.Contains("x.com") || src.Contains("twitter.com"))) continue;
++
++                try
++                {
++                    jobs.Add((index, core.ExecuteScriptAsync(ScriptDefinitions.ScriptCollectDomDiagnostics)));
++                }
++                catch (Exception ex)
++                {
++                    Logger.Log($"[BugReport] DOM diagnostics start failed (col {index}): {ex.Message}");
++                }
++            }
++
++            if (jobs.Count == 0) return ("", "");
++            await Task.WhenAny(Task.WhenAll(jobs.Select(j => j.task)), Task.Delay(3000));
++
++            foreach (var (colIndex, task) in jobs)
++            {
++                // 時間内に終わらなかった・失敗したカラムはスキップ
++                if (task.Status != TaskStatus.RanToCompletion) continue;
++
++                try
++                {
++                    // スクリプトは JSON.stringify した文字列を返すため、二重にデコードする
++                    string? inner = JsonSerializer.Deserialize<string>(task.Result);
++                    if (string.IsNullOrEmpty(inner)) continue;
++
++                    var node = JsonNode.Parse(inner)?.AsObject();
++                    if (node == null) continue;
++                    node["column"] = colIndex;
++                    results.Add(node);
++
++                    // 0件だった依存セレクタを要約に載せる（リストページではリスト用セレクタも確認）
++                    string url = node["url"]?.ToString() ?? "";
++                    var keys = url.Contains("/lists/") ? coreKeys.Concat(listKeys) : coreKeys;
++                    var checks = node["checks"]?.AsObject();
++                    var missing = keys.Where(k =>
++                        checks?[k] is JsonValue v && v.TryGetValue<int>(out int n) && n == 0).ToList();
++
++                    summary.Add(missing.Count == 0
++                        ? $"#{colIndex} {url}: OK"
++                        : $"#{colIndex} {url}: 未検出 = {string.Join(", ", missing)}");
++                }
++                catch (Exception ex)
++                {
++                    Logger.Log($"[BugReport] DOM diagnostics parse failed (col {colIndex}): {ex.Message}");
++                }
++            }
++
++            if (results.Count == 0) return ("", "");
++
++            var options = new JsonSerializerOptions
++            {
++                WriteIndented = true,
++                Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
++            };
++            return (results.ToJsonString(options), string.Join("\n", summary));
+         }
+     }
+-}
+\ No newline at end of file
++}

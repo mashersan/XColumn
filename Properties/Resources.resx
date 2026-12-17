@@ -1072,4 +1072,83 @@ X のAPI制限(429)に陥りにくくなるかもしれません。</value>
   <data name="Ctx_GoBack" xml:space="preserve">
     <value>戻る</value>
   </data>
+  <data name="Menu_BugReport" xml:space="preserve">
+    <value>不具合を報告...</value>
+  </data>
+  <data name="BugReport_Title" xml:space="preserve">
+    <value>不具合の報告</value>
+  </data>
+  <data name="BugReport_Intro" xml:space="preserve">
+    <value>発生した問題の内容を記入して送信してください。送信内容は開発者のみが確認します。
+アカウント名やパスワードなどの個人情報は記入しないでください。</value>
+  </data>
+  <data name="BugReport_Category" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="BugReport_Category_Bug" xml:space="preserve">
+    <value>不具合</value>
+  </data>
+  <data name="BugReport_Category_Request" xml:space="preserve">
+    <value>要望</value>
+  </data>
+  <data name="BugReport_Category_Other" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="BugReport_Description" xml:space="preserve">
+    <value>問題の内容（必須）</value>
+  </data>
+  <data name="BugReport_Description_Placeholder" xml:space="preserve">
+    <value>例: リストカラムをスクロールすると位置が先頭に戻る</value>
+  </data>
+  <data name="BugReport_Steps" xml:space="preserve">
+    <value>再現手順（任意）</value>
+  </data>
+  <data name="BugReport_Steps_Placeholder" xml:space="preserve">
+    <value>例: 1. リストカラムを追加 2. 下にスクロール 3. 別カラムをクリック</value>
+  </data>
+  <data name="BugReport_Contact" xml:space="preserve">
+    <value>連絡先（任意・返信が必要な場合のみ）</value>
+  </data>
+  <data name="BugReport_Contact_Placeholder" xml:space="preserve">
+    <value>XのIDやメールアドレスなど</value>
+  </data>
+  <data name="BugReport_AttachSettings" xml:space="preserve">
+    <value>設定情報（カラム構成・URL等）をファイルとして添付する</value>
+  </data>
+  <data name="BugReport_Preview" xml:space="preserve">
+    <value>送信される環境情報を確認</value>
+  </data>
+  <data name="BugReport_Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="BugReport_Msg_Sent" xml:space="preserve">
+    <value>報告を送信しました。ご協力ありがとうございます。</value>
+  </data>
+  <data name="BugReport_Msg_NotConfigured" xml:space="preserve">
+    <value>このビルドでは報告の送信先が設定されていません。</value>
+  </data>
+  <data name="BugReport_Msg_TooShort" xml:space="preserve">
+    <value>問題の内容を{0}文字以上で入力してください。</value>
+  </data>
+  <data name="BugReport_Msg_CoolDown" xml:space="preserve">
+    <value>連続送信を防ぐため、次の送信まで {0} お待ちください。</value>
+  </data>
+  <data name="BugReport_Msg_DailyLimit" xml:space="preserve">
+    <value>送信は24時間あたり{0}回までです。あと {1} で送信できます。</value>
+  </data>
+  <data name="BugReport_Msg_Duplicate" xml:space="preserve">
+    <value>前回と同じ内容は送信できません。</value>
+  </data>
+  <data name="BugReport_Msg_ServerBusy" xml:space="preserve">
+    <value>送信先が混み合っています。しばらくしてから再度お試しください。</value>
+  </data>
+  <data name="BugReport_Msg_Failed" xml:space="preserve">
+    <value>送信に失敗しました。ネットワーク接続を確認してください。</value>
+  </data>
+  <data name="BugReport_AttachDom" xml:space="preserve">
+    <value>画面構造の診断情報を添付する（推奨・ユーザー名や投稿内容は含みません）</value>
+  </data>
+  <data name="BugReport_DomSection" xml:space="preserve">
+    <value>画面構造の診断</value>
+  </data>
 </root>

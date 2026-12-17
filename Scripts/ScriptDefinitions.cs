@@ -10,8 +10,15 @@ namespace XColumn.Scripts
     {
         #region CSS Definitions
 
-        /// <summary>メニュー（ヘッダーバナー）を非表示にするCSS定義。</summary>
-        public const string CssHideMenu = "header[role=\"banner\"] { display: none !important; } main[role=\"main\"] { align-items: flex-start !important; }";
+        /// <summary>
+        /// メニュー（ヘッダーバナー）を非表示にするCSS定義。
+        /// 後半は2026年末から段階移行中の新Web版（data-testid 無し・data-app-frame 構造）用。
+        /// 旧UIの header[role=banner] に相当する左ナビ(data-app-frame-nav)のみを対象とし、
+        /// 狭幅時の下部バー(data-bottom-bar)と投稿ボタン(data-compose-fab)は旧UIと同様に残す。
+        /// </summary>
+        public const string CssHideMenu = "header[role=\"banner\"] { display: none !important; } main[role=\"main\"] { align-items: flex-start !important; }"
+            + " [data-app-frame-nav] { display: none !important; }"
+            + " [data-app-frame] > div { justify-content: flex-start !important; }";
 
         /// <summary>リストヘッダー（編集・メンバー・フォロワー等の見出し領域）を非表示にするCSS定義。</summary>
         public const string CssHideListHeader = @"
@@ -22,10 +29,16 @@ namespace XColumn.Scripts
             }
             [data-testid='primaryColumn'] [data-testid='app-bar-back-button'] { display: none !important; }
             [data-testid='primaryColumn'] { padding-top: 0 !important; }
+
+            /* ---- 新Web版（body.List / data-cpft-timeline 構造） ---- */
+            /* リスト情報ブロック（バナー・リスト名・作成者・メンバー/フォロワー・フォローボタン） */
+            body.List [data-cpft-timeline] > div:has(a[href$='/members']) { display: none !important; }
+            /* 上部バーの「戻る」ボタン（言語に依存しないよう位置で指定。狭幅/広幅の2系統どちらも対象） */
+            body.List main [data-top-chrome] > div > div:first-child > button { display: none !important; }
         ";
 
         /// <summary>右サイドバーを非表示にするCSS定義。</summary>
-        public const string CssHideRightSidebar = "[data-testid='sidebarColumn'] { display: none !important; }";
+        public const string CssHideRightSidebar = "[data-testid='sidebarColumn'], [data-app-frame] aside { display: none !important; }";
 
         /// <summary>リツイート・引用のソーシャルコンテキストを非表示にするCSS定義。</summary>
         public const string CssHideSocialContext = @"
@@ -934,7 +947,122 @@ namespace XColumn.Scripts
                     }
                 }
 
+                // ---- 以下は新Web版（data-testid 無し）用 ----
+                // 新Web版の狭幅レイアウトでは、プロフィール/リストへのリンクは
+                // 左上の「アカウントメニュー」（ドロワー）を開いた時だけDOMに現れる。
+                const RESERVED = ['i', 'settings', 'home', 'explore'];
+
+                // 4. ドロワー内（または広幅時の左ナビ）の「リスト」リンク: /ユーザー名/lists
+                const newListLink = [...document.querySelectorAll('a[href$=""/lists""]')].find(a => {
+                    const m = (a.getAttribute('href') || '').match(/^\/([A-Za-z0-9_]{1,15})\/lists$/);
+                    return m && !RESERVED.includes(m[1].toLowerCase());
+                });
+                if (newListLink) {
+                    window.location.replace(newListLink.getAttribute('href'));
+                    return 'clicked';
+                }
+
+                // 5. ドロワー内の「アカウント切り替え」リンク: /ユーザー名/switch からユーザー名を取得
+                const switchLink = document.querySelector('a[href$=""/switch""]');
+                if (switchLink) {
+                    const m = (switchLink.getAttribute('href') || '').match(/^\/([A-Za-z0-9_]{1,15})\/switch$/);
+                    if (m && !RESERVED.includes(m[1].toLowerCase())) {
+                        window.location.replace('/' + m[1] + '/lists');
+                        return 'clicked';
+                    }
+                }
+
+                // 6. アカウントメニューが閉じている場合は開き、C#側の再実行を待つ（言語非依存: アバター入りボタンで特定）
+                const accountBtn = document.querySelector('[data-page-header] button:has(.x-avatar)');
+                if (accountBtn) {
+                    if (!window.xColumnAccountMenuOpened) {
+                        window.xColumnAccountMenuOpened = true;
+                        accountBtn.click();
+                    }
+                    return 'pending';
+                }
+
                 return 'not_found';
+            })();
+        ";
+
+        /// <summary>
+        /// バグ報告用のDOM診断スクリプト。XColumnが依存しているセレクタの有無と、
+        /// ページ上の data-testid・ナビゲーションリンクの一覧をJSON文字列で返します。
+        /// 個人情報を送らないよう、URLのユーザー名部分は {user} に置換し、
+        /// 表示名や投稿本文などのテキストは一切収集しません。
+        /// </summary>
+        public const string ScriptCollectDomDiagnostics = @"
+            (function() {
+                const RESERVED = new Set(['home','explore','notifications','messages','i','settings','search',
+                    'compose','jobs','premium_sign_up','communities','bookmarks','grok','lists','hashtag','logout']);
+
+                // URLのユーザー名部分をマスクする（/someone/lists → /{user}/lists）
+                const maskHref = (h) => {
+                    if (!h) return '';
+                    try {
+                        const u = new URL(h, location.origin);
+                        if (u.origin !== location.origin) return u.origin;
+                        const p = u.pathname.split('/');
+                        if (p[1] && !RESERVED.has(p[1].toLowerCase())) p[1] = '{user}';
+                        return p.join('/');
+                    } catch (e) { return ''; }
+                };
+                const q = (s) => { try { return document.querySelectorAll(s).length; } catch (e) { return -1; } };
+
+                // XColumnが現在依存しているセレクタ（0なら新UIで外れている可能性）
+                const checks = {
+                    bannerHeader:     q('header[role=""banner""]'),
+                    mainRole:         q('main[role=""main""]'),
+                    primaryColumn:    q('[data-testid=""primaryColumn""]'),
+                    sidebarColumn:    q('[data-testid=""sidebarColumn""]'),
+                    profileLink:      q('a[data-testid=""AppTabBar_Profile_Link""]'),
+                    listsLink:        q('a[data-testid=""AppTabBar_Lists_Link""]'),
+                    accountSwitcher:  q('[data-testid=""SideNav_AccountSwitcher_Badge""]'),
+                    editListButton:   q('[data-testid=""editListButton""]'),
+                    membersLink:      q('a[href$=""/members""]'),
+                    backButton:       q('[data-testid=""app-bar-back-button""]'),
+                    cellInnerDiv:     q('[data-testid=""cellInnerDiv""]'),
+                    tweet:            q('article[data-testid=""tweet""]'),
+                    socialContext:    q('[data-testid=""socialContext""]'),
+                    videoPlayer:      q('[data-testid=""videoPlayer""]')
+                };
+
+                const landmarks = {
+                    header: q('header'), nav: q('nav'), main: q('main'), aside: q('aside'),
+                    roleBanner: q('[role=""banner""]'), roleNavigation: q('[role=""navigation""]'),
+                    roleMain: q('[role=""main""]'), roleComplementary: q('[role=""complementary""]')
+                };
+
+                const navLinks = [...document.querySelectorAll('nav a[href], header a[href], aside a[href], [role=""navigation""] a[href]')]
+                    .slice(0, 60)
+                    .map(a => ({ href: maskHref(a.getAttribute('href')), tid: a.dataset.testid || '' }));
+
+                // testidにユーザー名が含まれる場合（UserAvatar-Container-xxx 等）は {user} に置換
+                const names = new Set();
+                document.querySelectorAll('a[href]').forEach(a => {
+                    const m = (a.getAttribute('href') || '').match(/^\/([A-Za-z0-9_]{4,15})(?:\/|$)/);
+                    if (m && !RESERVED.has(m[1].toLowerCase())) names.add(m[1]);
+                });
+                const maskTid = (t) => {
+                    let r = t.replace(/^(UserAvatar-Container-).+$/, '$1{user}');
+                    names.forEach(n => { r = r.split(n).join('{user}'); });
+                    return r;
+                };
+                const testids = [...new Set([...document.querySelectorAll('[data-testid]')].map(e => maskTid(e.dataset.testid)))]
+                    .filter(t => !/\d{6,}/.test(t))   // ID入りのtestidは除外
+                    .slice(0, 400);
+
+                return JSON.stringify({
+                    url: maskHref(location.href),
+                    reactRoot: !!document.getElementById('react-root'),
+                    nextData: !!document.getElementById('__NEXT_DATA__'),
+                    bodyClass: (document.body && document.body.className || '').toString().slice(0, 200),
+                    checks: checks,
+                    landmarks: landmarks,
+                    navLinks: navLinks,
+                    testids: testids
+                });
             })();
         ";
 

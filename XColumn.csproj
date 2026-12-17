@@ -10,7 +10,7 @@
 		<ApplicationIcon>XColumn.ico</ApplicationIcon>
 		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 
-		<Version>1.54.2</Version>
+		<Version>1.55.0</Version>
 
 		<NoWarn>CA1416</NoWarn>
 
@@ -20,6 +20,8 @@
 	<ItemGroup>
 		<Content Include="XColumn.ico" />
 		<AssemblyMetadata Include="BuildType" Value="$(SelfContained)" />
+		<!-- バグ報告の送信先Webhook（gitignore対象。ファイルが無ければ機能は「未設定」扱い） -->
+		<EmbeddedResource Include="bugreport.webhook" LogicalName="XColumn.bugreport.webhook" Condition="Exists('bugreport.webhook')" />
 	</ItemGroup>
 
 	<ItemGroup>

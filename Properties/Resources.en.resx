@@ -1073,4 +1073,83 @@ Columns keep running during the limit (use at your own risk).</value>
   <data name="Ctx_GoBack" xml:space="preserve">
     <value>Back</value>
   </data>
+  <data name="Menu_BugReport" xml:space="preserve">
+    <value>Report a Bug...</value>
+  </data>
+  <data name="BugReport_Title" xml:space="preserve">
+    <value>Report a Bug</value>
+  </data>
+  <data name="BugReport_Intro" xml:space="preserve">
+    <value>Describe the problem and send it. Reports are only read by the developer.
+Please do not include personal information such as account names or passwords.</value>
+  </data>
+  <data name="BugReport_Category" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="BugReport_Category_Bug" xml:space="preserve">
+    <value>Bug</value>
+  </data>
+  <data name="BugReport_Category_Request" xml:space="preserve">
+    <value>Feature request</value>
+  </data>
+  <data name="BugReport_Category_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="BugReport_Description" xml:space="preserve">
+    <value>Description (required)</value>
+  </data>
+  <data name="BugReport_Description_Placeholder" xml:space="preserve">
+    <value>e.g. Scrolling a list column jumps back to the top</value>
+  </data>
+  <data name="BugReport_Steps" xml:space="preserve">
+    <value>Steps to reproduce (optional)</value>
+  </data>
+  <data name="BugReport_Steps_Placeholder" xml:space="preserve">
+    <value>e.g. 1. Add a list column 2. Scroll down 3. Click another column</value>
+  </data>
+  <data name="BugReport_Contact" xml:space="preserve">
+    <value>Contact (optional, only if you want a reply)</value>
+  </data>
+  <data name="BugReport_Contact_Placeholder" xml:space="preserve">
+    <value>X handle, email address, etc.</value>
+  </data>
+  <data name="BugReport_AttachSettings" xml:space="preserve">
+    <value>Attach settings (column layout, URLs, etc.) as a file</value>
+  </data>
+  <data name="BugReport_Preview" xml:space="preserve">
+    <value>Show environment info to be sent</value>
+  </data>
+  <data name="BugReport_Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="BugReport_Msg_Sent" xml:space="preserve">
+    <value>Your report has been sent. Thank you!</value>
+  </data>
+  <data name="BugReport_Msg_NotConfigured" xml:space="preserve">
+    <value>Report destination is not configured in this build.</value>
+  </data>
+  <data name="BugReport_Msg_TooShort" xml:space="preserve">
+    <value>Please enter at least {0} characters.</value>
+  </data>
+  <data name="BugReport_Msg_CoolDown" xml:space="preserve">
+    <value>To prevent spam, please wait {0} before sending again.</value>
+  </data>
+  <data name="BugReport_Msg_DailyLimit" xml:space="preserve">
+    <value>You can send up to {0} reports per 24 hours. Available again in {1}.</value>
+  </data>
+  <data name="BugReport_Msg_Duplicate" xml:space="preserve">
+    <value>The same report cannot be sent twice.</value>
+  </data>
+  <data name="BugReport_Msg_ServerBusy" xml:space="preserve">
+    <value>The server is busy. Please try again later.</value>
+  </data>
+  <data name="BugReport_Msg_Failed" xml:space="preserve">
+    <value>Failed to send. Please check your network connection.</value>
+  </data>
+  <data name="BugReport_AttachDom" xml:space="preserve">
+    <value>Attach page structure diagnostics (recommended; no usernames or post content)</value>
+  </data>
+  <data name="BugReport_DomSection" xml:space="preserve">
+    <value>Page structure diagnostics</value>
+  </data>
 </root>

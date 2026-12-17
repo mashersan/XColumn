@@ -62,3 +62,6 @@ packages/
 
 /win-x86 - *.lnk
 /Properties/PublishProfiles/FolderProfile.pubxml
+
+# Bug report webhook URL (secret)
+bugreport.webhook

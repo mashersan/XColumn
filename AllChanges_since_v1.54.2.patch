@@ -1,0 +1,1573 @@
+diff --git a/.gitignore b/.gitignore
+index 8272c50..c7020ce 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -62,3 +62,6 @@ packages/
+ 
+ /win-x86 - *.lnk
+ /Properties/PublishProfiles/FolderProfile.pubxml
++
++# Bug report webhook URL (secret)
++bugreport.webhook
+diff --git a/Properties/Resources.Designer.cs b/Properties/Resources.Designer.cs
+index 78b181d..77b5e27 100644
+--- a/Properties/Resources.Designer.cs
++++ b/Properties/Resources.Designer.cs
+@@ -2832,5 +2832,239 @@ namespace XColumn.Properties {
+                 return ResourceManager.GetString("UserId", resourceCulture);
+             }
+         }
++        
++        /// <summary>
++        ///   不具合を報告... に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string Menu_BugReport {
++            get {
++                return ResourceManager.GetString("Menu_BugReport", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   不具合の報告 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Title {
++            get {
++                return ResourceManager.GetString("BugReport_Title", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   発生した問題の内容を記入して送信してください。送信内容は開発者のみが確認します。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Intro {
++            get {
++                return ResourceManager.GetString("BugReport_Intro", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   種類 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Category {
++            get {
++                return ResourceManager.GetString("BugReport_Category", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   不具合 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Category_Bug {
++            get {
++                return ResourceManager.GetString("BugReport_Category_Bug", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   要望 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Category_Request {
++            get {
++                return ResourceManager.GetString("BugReport_Category_Request", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   その他 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Category_Other {
++            get {
++                return ResourceManager.GetString("BugReport_Category_Other", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   問題の内容（必須） に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Description {
++            get {
++                return ResourceManager.GetString("BugReport_Description", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   例: リストカラムをスクロールすると位置が先頭に戻る に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Description_Placeholder {
++            get {
++                return ResourceManager.GetString("BugReport_Description_Placeholder", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   再現手順（任意） に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Steps {
++            get {
++                return ResourceManager.GetString("BugReport_Steps", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   例: 1. リストカラムを追加 2. 下にスクロール 3. 別カラムをクリック に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Steps_Placeholder {
++            get {
++                return ResourceManager.GetString("BugReport_Steps_Placeholder", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   連絡先（任意・返信が必要な場合のみ） に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Contact {
++            get {
++                return ResourceManager.GetString("BugReport_Contact", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   XのIDやメールアドレスなど に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Contact_Placeholder {
++            get {
++                return ResourceManager.GetString("BugReport_Contact_Placeholder", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   設定情報（カラム構成・URL等）をファイルとして添付する に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_AttachSettings {
++            get {
++                return ResourceManager.GetString("BugReport_AttachSettings", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   送信される環境情報を確認 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Preview {
++            get {
++                return ResourceManager.GetString("BugReport_Preview", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   送信 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Send {
++            get {
++                return ResourceManager.GetString("BugReport_Send", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   報告を送信しました。ご協力ありがとうございます。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_Sent {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_Sent", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   このビルドでは報告の送信先が設定されていません。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_NotConfigured {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_NotConfigured", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   問題の内容を{0}文字以上で入力してください。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_TooShort {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_TooShort", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   連続送信を防ぐため、次の送信まで {0} お待ちください。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_CoolDown {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_CoolDown", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   送信は24時間あたり{0}回までです。あと {1} で送信できます。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_DailyLimit {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_DailyLimit", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   前回と同じ内容は送信できません。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_Duplicate {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_Duplicate", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   送信先が混み合っています。しばらくしてから再度お試しください。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_ServerBusy {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_ServerBusy", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   送信に失敗しました。ネットワーク接続を確認してください。 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_Msg_Failed {
++            get {
++                return ResourceManager.GetString("BugReport_Msg_Failed", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   画面構造の診断情報を添付する（推奨・ユーザー名や投稿内容は含みません） に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_AttachDom {
++            get {
++                return ResourceManager.GetString("BugReport_AttachDom", resourceCulture);
++            }
++        }
++        
++        /// <summary>
++        ///   画面構造の診断 に類似しているローカライズされた文字列を検索します。
++        /// </summary>
++        public static string BugReport_DomSection {
++            get {
++                return ResourceManager.GetString("BugReport_DomSection", resourceCulture);
++            }
++        }
+     }
+ }
+diff --git a/Properties/Resources.en.resx b/Properties/Resources.en.resx
+index eb807e7..e60d4c3 100644
+--- a/Properties/Resources.en.resx
++++ b/Properties/Resources.en.resx
+@@ -1073,4 +1073,83 @@ Columns keep running during the limit (use at your own risk).</value>
+   <data name="Ctx_GoBack" xml:space="preserve">
+     <value>Back</value>
+   </data>
++  <data name="Menu_BugReport" xml:space="preserve">
++    <value>Report a Bug...</value>
++  </data>
++  <data name="BugReport_Title" xml:space="preserve">
++    <value>Report a Bug</value>
++  </data>
++  <data name="BugReport_Intro" xml:space="preserve">
++    <value>Describe the problem and send it. Reports are only read by the developer.
++Please do not include personal information such as account names or passwords.</value>
++  </data>
++  <data name="BugReport_Category" xml:space="preserve">
++    <value>Type</value>
++  </data>
++  <data name="BugReport_Category_Bug" xml:space="preserve">
++    <value>Bug</value>
++  </data>
++  <data name="BugReport_Category_Request" xml:space="preserve">
++    <value>Feature request</value>
++  </data>
++  <data name="BugReport_Category_Other" xml:space="preserve">
++    <value>Other</value>
++  </data>
++  <data name="BugReport_Description" xml:space="preserve">
++    <value>Description (required)</value>
++  </data>
++  <data name="BugReport_Description_Placeholder" xml:space="preserve">
++    <value>e.g. Scrolling a list column jumps back to the top</value>
++  </data>
++  <data name="BugReport_Steps" xml:space="preserve">
++    <value>Steps to reproduce (optional)</value>
++  </data>
++  <data name="BugReport_Steps_Placeholder" xml:space="preserve">
++    <value>e.g. 1. Add a list column 2. Scroll down 3. Click another column</value>
++  </data>
++  <data name="BugReport_Contact" xml:space="preserve">
++    <value>Contact (optional, only if you want a reply)</value>
++  </data>
++  <data name="BugReport_Contact_Placeholder" xml:space="preserve">
++    <value>X handle, email address, etc.</value>
++  </data>
++  <data name="BugReport_AttachSettings" xml:space="preserve">
++    <value>Attach settings (column layout, URLs, etc.) as a file</value>
++  </data>
++  <data name="BugReport_Preview" xml:space="preserve">
++    <value>Show environment info to be sent</value>
++  </data>
++  <data name="BugReport_Send" xml:space="preserve">
++    <value>Send</value>
++  </data>
++  <data name="BugReport_Msg_Sent" xml:space="preserve">
++    <value>Your report has been sent. Thank you!</value>
++  </data>
++  <data name="BugReport_Msg_NotConfigured" xml:space="preserve">
++    <value>Report destination is not configured in this build.</value>
++  </data>
++  <data name="BugReport_Msg_TooShort" xml:space="preserve">
++    <value>Please enter at least {0} characters.</value>
++  </data>
++  <data name="BugReport_Msg_CoolDown" xml:space="preserve">
++    <value>To prevent spam, please wait {0} before sending again.</value>
++  </data>
++  <data name="BugReport_Msg_DailyLimit" xml:space="preserve">
++    <value>You can send up to {0} reports per 24 hours. Available again in {1}.</value>
++  </data>
++  <data name="BugReport_Msg_Duplicate" xml:space="preserve">
++    <value>The same report cannot be sent twice.</value>
++  </data>
++  <data name="BugReport_Msg_ServerBusy" xml:space="preserve">
++    <value>The server is busy. Please try again later.</value>
++  </data>
++  <data name="BugReport_Msg_Failed" xml:space="preserve">
++    <value>Failed to send. Please check your network connection.</value>
++  </data>
++  <data name="BugReport_AttachDom" xml:space="preserve">
++    <value>Attach page structure diagnostics (recommended; no usernames or post content)</value>
++  </data>
++  <data name="BugReport_DomSection" xml:space="preserve">
++    <value>Page structure diagnostics</value>
++  </data>
+ </root>
+\ No newline at end of file
+diff --git a/Properties/Resources.resx b/Properties/Resources.resx
+index c469bdb..a50f876 100644
+--- a/Properties/Resources.resx
++++ b/Properties/Resources.resx
+@@ -1072,4 +1072,83 @@ X のAPI制限(429)に陥りにくくなるかもしれません。</value>
+   <data name="Ctx_GoBack" xml:space="preserve">
+     <value>戻る</value>
+   </data>
++  <data name="Menu_BugReport" xml:space="preserve">
++    <value>不具合を報告...</value>
++  </data>
++  <data name="BugReport_Title" xml:space="preserve">
++    <value>不具合の報告</value>
++  </data>
++  <data name="BugReport_Intro" xml:space="preserve">
++    <value>発生した問題の内容を記入して送信してください。送信内容は開発者のみが確認します。
++アカウント名やパスワードなどの個人情報は記入しないでください。</value>
++  </data>
++  <data name="BugReport_Category" xml:space="preserve">
++    <value>種類</value>
++  </data>
++  <data name="BugReport_Category_Bug" xml:space="preserve">
++    <value>不具合</value>
++  </data>
++  <data name="BugReport_Category_Request" xml:space="preserve">
++    <value>要望</value>
++  </data>
++  <data name="BugReport_Category_Other" xml:space="preserve">
++    <value>その他</value>
++  </data>
++  <data name="BugReport_Description" xml:space="preserve">
++    <value>問題の内容（必須）</value>
++  </data>
++  <data name="BugReport_Description_Placeholder" xml:space="preserve">
++    <value>例: リストカラムをスクロールすると位置が先頭に戻る</value>
++  </data>
++  <data name="BugReport_Steps" xml:space="preserve">
++    <value>再現手順（任意）</value>
++  </data>
++  <data name="BugReport_Steps_Placeholder" xml:space="preserve">
++    <value>例: 1. リストカラムを追加 2. 下にスクロール 3. 別カラムをクリック</value>
++  </data>
++  <data name="BugReport_Contact" xml:space="preserve">
++    <value>連絡先（任意・返信が必要な場合のみ）</value>
++  </data>
++  <data name="BugReport_Contact_Placeholder" xml:space="preserve">
++    <value>XのIDやメールアドレスなど</value>
++  </data>
++  <data name="BugReport_AttachSettings" xml:space="preserve">
++    <value>設定情報（カラム構成・URL等）をファイルとして添付する</value>
++  </data>
++  <data name="BugReport_Preview" xml:space="preserve">
++    <value>送信される環境情報を確認</value>
++  </data>
++  <data name="BugReport_Send" xml:space="preserve">
++    <value>送信</value>
++  </data>
++  <data name="BugReport_Msg_Sent" xml:space="preserve">
++    <value>報告を送信しました。ご協力ありがとうございます。</value>
++  </data>
++  <data name="BugReport_Msg_NotConfigured" xml:space="preserve">
++    <value>このビルドでは報告の送信先が設定されていません。</value>
++  </data>
++  <data name="BugReport_Msg_TooShort" xml:space="preserve">
++    <value>問題の内容を{0}文字以上で入力してください。</value>
++  </data>
++  <data name="BugReport_Msg_CoolDown" xml:space="preserve">
++    <value>連続送信を防ぐため、次の送信まで {0} お待ちください。</value>
++  </data>
++  <data name="BugReport_Msg_DailyLimit" xml:space="preserve">
++    <value>送信は24時間あたり{0}回までです。あと {1} で送信できます。</value>
++  </data>
++  <data name="BugReport_Msg_Duplicate" xml:space="preserve">
++    <value>前回と同じ内容は送信できません。</value>
++  </data>
++  <data name="BugReport_Msg_ServerBusy" xml:space="preserve">
++    <value>送信先が混み合っています。しばらくしてから再度お試しください。</value>
++  </data>
++  <data name="BugReport_Msg_Failed" xml:space="preserve">
++    <value>送信に失敗しました。ネットワーク接続を確認してください。</value>
++  </data>
++  <data name="BugReport_AttachDom" xml:space="preserve">
++    <value>画面構造の診断情報を添付する（推奨・ユーザー名や投稿内容は含みません）</value>
++  </data>
++  <data name="BugReport_DomSection" xml:space="preserve">
++    <value>画面構造の診断</value>
++  </data>
+ </root>
+\ No newline at end of file
+diff --git a/Scripts/ScriptDefinitions.cs b/Scripts/ScriptDefinitions.cs
+index fa6a3d2..31b1aa7 100644
+--- a/Scripts/ScriptDefinitions.cs
++++ b/Scripts/ScriptDefinitions.cs
+@@ -10,8 +10,15 @@ namespace XColumn.Scripts
+     {
+         #region CSS Definitions
+ 
+-        /// <summary>メニュー（ヘッダーバナー）を非表示にするCSS定義。</summary>
+-        public const string CssHideMenu = "header[role=\"banner\"] { display: none !important; } main[role=\"main\"] { align-items: flex-start !important; }";
++        /// <summary>
++        /// メニュー（ヘッダーバナー）を非表示にするCSS定義。
++        /// 後半は2026年末から段階移行中の新Web版（data-testid 無し・data-app-frame 構造）用。
++        /// 旧UIの header[role=banner] に相当する左ナビ(data-app-frame-nav)のみを対象とし、
++        /// 狭幅時の下部バー(data-bottom-bar)と投稿ボタン(data-compose-fab)は旧UIと同様に残す。
++        /// </summary>
++        public const string CssHideMenu = "header[role=\"banner\"] { display: none !important; } main[role=\"main\"] { align-items: flex-start !important; }"
++            + " [data-app-frame-nav] { display: none !important; }"
++            + " [data-app-frame] > div { justify-content: flex-start !important; }";
+ 
+         /// <summary>リストヘッダー（編集・メンバー・フォロワー等の見出し領域）を非表示にするCSS定義。</summary>
+         public const string CssHideListHeader = @"
+@@ -22,10 +29,16 @@ namespace XColumn.Scripts
+             }
+             [data-testid='primaryColumn'] [data-testid='app-bar-back-button'] { display: none !important; }
+             [data-testid='primaryColumn'] { padding-top: 0 !important; }
++
++            /* ---- 新Web版（body.List / data-cpft-timeline 構造） ---- */
++            /* リスト情報ブロック（バナー・リスト名・作成者・メンバー/フォロワー・フォローボタン） */
++            body.List [data-cpft-timeline] > div:has(a[href$='/members']) { display: none !important; }
++            /* 上部バーの「戻る」ボタン（言語に依存しないよう位置で指定。狭幅/広幅の2系統どちらも対象） */
++            body.List main [data-top-chrome] > div > div:first-child > button { display: none !important; }
+         ";
+ 
+         /// <summary>右サイドバーを非表示にするCSS定義。</summary>
+-        public const string CssHideRightSidebar = "[data-testid='sidebarColumn'] { display: none !important; }";
++        public const string CssHideRightSidebar = "[data-testid='sidebarColumn'], [data-app-frame] aside { display: none !important; }";
+ 
+         /// <summary>リツイート・引用のソーシャルコンテキストを非表示にするCSS定義。</summary>
+         public const string CssHideSocialContext = @"
+@@ -934,10 +947,125 @@ namespace XColumn.Scripts
+                     }
+                 }
+ 
++                // ---- 以下は新Web版（data-testid 無し）用 ----
++                // 新Web版の狭幅レイアウトでは、プロフィール/リストへのリンクは
++                // 左上の「アカウントメニュー」（ドロワー）を開いた時だけDOMに現れる。
++                const RESERVED = ['i', 'settings', 'home', 'explore'];
++
++                // 4. ドロワー内（または広幅時の左ナビ）の「リスト」リンク: /ユーザー名/lists
++                const newListLink = [...document.querySelectorAll('a[href$=""/lists""]')].find(a => {
++                    const m = (a.getAttribute('href') || '').match(/^\/([A-Za-z0-9_]{1,15})\/lists$/);
++                    return m && !RESERVED.includes(m[1].toLowerCase());
++                });
++                if (newListLink) {
++                    window.location.replace(newListLink.getAttribute('href'));
++                    return 'clicked';
++                }
++
++                // 5. ドロワー内の「アカウント切り替え」リンク: /ユーザー名/switch からユーザー名を取得
++                const switchLink = document.querySelector('a[href$=""/switch""]');
++                if (switchLink) {
++                    const m = (switchLink.getAttribute('href') || '').match(/^\/([A-Za-z0-9_]{1,15})\/switch$/);
++                    if (m && !RESERVED.includes(m[1].toLowerCase())) {
++                        window.location.replace('/' + m[1] + '/lists');
++                        return 'clicked';
++                    }
++                }
++
++                // 6. アカウントメニューが閉じている場合は開き、C#側の再実行を待つ（言語非依存: アバター入りボタンで特定）
++                const accountBtn = document.querySelector('[data-page-header] button:has(.x-avatar)');
++                if (accountBtn) {
++                    if (!window.xColumnAccountMenuOpened) {
++                        window.xColumnAccountMenuOpened = true;
++                        accountBtn.click();
++                    }
++                    return 'pending';
++                }
++
+                 return 'not_found';
+             })();
+         ";
+ 
++        /// <summary>
++        /// バグ報告用のDOM診断スクリプト。XColumnが依存しているセレクタの有無と、
++        /// ページ上の data-testid・ナビゲーションリンクの一覧をJSON文字列で返します。
++        /// 個人情報を送らないよう、URLのユーザー名部分は {user} に置換し、
++        /// 表示名や投稿本文などのテキストは一切収集しません。
++        /// </summary>
++        public const string ScriptCollectDomDiagnostics = @"
++            (function() {
++                const RESERVED = new Set(['home','explore','notifications','messages','i','settings','search',
++                    'compose','jobs','premium_sign_up','communities','bookmarks','grok','lists','hashtag','logout']);
++
++                // URLのユーザー名部分をマスクする（/someone/lists → /{user}/lists）
++                const maskHref = (h) => {
++                    if (!h) return '';
++                    try {
++                        const u = new URL(h, location.origin);
++                        if (u.origin !== location.origin) return u.origin;
++                        const p = u.pathname.split('/');
++                        if (p[1] && !RESERVED.has(p[1].toLowerCase())) p[1] = '{user}';
++                        return p.join('/');
++                    } catch (e) { return ''; }
++                };
++                const q = (s) => { try { return document.querySelectorAll(s).length; } catch (e) { return -1; } };
++
++                // XColumnが現在依存しているセレクタ（0なら新UIで外れている可能性）
++                const checks = {
++                    bannerHeader:     q('header[role=""banner""]'),
++                    mainRole:         q('main[role=""main""]'),
++                    primaryColumn:    q('[data-testid=""primaryColumn""]'),
++                    sidebarColumn:    q('[data-testid=""sidebarColumn""]'),
++                    profileLink:      q('a[data-testid=""AppTabBar_Profile_Link""]'),
++                    listsLink:        q('a[data-testid=""AppTabBar_Lists_Link""]'),
++                    accountSwitcher:  q('[data-testid=""SideNav_AccountSwitcher_Badge""]'),
++                    editListButton:   q('[data-testid=""editListButton""]'),
++                    membersLink:      q('a[href$=""/members""]'),
++                    backButton:       q('[data-testid=""app-bar-back-button""]'),
++                    cellInnerDiv:     q('[data-testid=""cellInnerDiv""]'),
++                    tweet:            q('article[data-testid=""tweet""]'),
++                    socialContext:    q('[data-testid=""socialContext""]'),
++                    videoPlayer:      q('[data-testid=""videoPlayer""]')
++                };
++
++                const landmarks = {
++                    header: q('header'), nav: q('nav'), main: q('main'), aside: q('aside'),
++                    roleBanner: q('[role=""banner""]'), roleNavigation: q('[role=""navigation""]'),
++                    roleMain: q('[role=""main""]'), roleComplementary: q('[role=""complementary""]')
++                };
++
++                const navLinks = [...document.querySelectorAll('nav a[href], header a[href], aside a[href], [role=""navigation""] a[href]')]
++                    .slice(0, 60)
++                    .map(a => ({ href: maskHref(a.getAttribute('href')), tid: a.dataset.testid || '' }));
++
++                // testidにユーザー名が含まれる場合（UserAvatar-Container-xxx 等）は {user} に置換
++                const names = new Set();
++                document.querySelectorAll('a[href]').forEach(a => {
++                    const m = (a.getAttribute('href') || '').match(/^\/([A-Za-z0-9_]{4,15})(?:\/|$)/);
++                    if (m && !RESERVED.has(m[1].toLowerCase())) names.add(m[1]);
++                });
++                const maskTid = (t) => {
++                    let r = t.replace(/^(UserAvatar-Container-).+$/, '$1{user}');
++                    names.forEach(n => { r = r.split(n).join('{user}'); });
++                    return r;
++                };
++                const testids = [...new Set([...document.querySelectorAll('[data-testid]')].map(e => maskTid(e.dataset.testid)))]
++                    .filter(t => !/\d{6,}/.test(t))   // ID入りのtestidは除外
++                    .slice(0, 400);
++
++                return JSON.stringify({
++                    url: maskHref(location.href),
++                    reactRoot: !!document.getElementById('react-root'),
++                    nextData: !!document.getElementById('__NEXT_DATA__'),
++                    bodyClass: (document.body && document.body.className || '').toString().slice(0, 200),
++                    checks: checks,
++                    landmarks: landmarks,
++                    navLinks: navLinks,
++                    testids: testids
++                });
++            })();
++        ";
++
+         /// <summary>動画の自動再生を強力にブロックするスクリプト（直近のユーザー操作がない play() を拒否）。</summary>
+         public const string ScriptDisableVideoAutoplay = @"
+             (function() {
+diff --git a/Services/BugReportService.cs b/Services/BugReportService.cs
+new file mode 100644
+index 0000000..10e6e9d
+--- /dev/null
++++ b/Services/BugReportService.cs
+@@ -0,0 +1,445 @@
++﻿using System.Diagnostics;
++using System.IO;
++using System.Net;
++using System.Net.Http;
++using System.Reflection;
++using System.Runtime.InteropServices;
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Encodings.Web;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using System.Text.Unicode;
++using Microsoft.Web.WebView2.Core;
++using Microsoft.Win32;
++using XColumn.Helpers;
++
++namespace XColumn.Services
++{
++    /// <summary>
++    /// バグ報告ウィンドウへ MainWindow 側から渡す情報。
++    /// </summary>
++    /// <param name="ActiveProfile">現在のプロファイル名。</param>
++    /// <param name="ColumnCount">カラム数。</param>
++    /// <param name="EnabledExtensionCount">有効な拡張機能の数。</param>
++    /// <param name="DpiScale">メインウィンドウの DPI スケール（1.0 = 100%）。</param>
++    /// <param name="SettingsJson">添付用の設定JSON（ユーザーが添付を選んだ時のみ送信）。</param>
++    /// <param name="DomDiagnosticsJson">各カラムのDOM診断結果JSON（ユーザー名はマスク済み）。</param>
++    /// <param name="DomSummary">DOM診断の要約（依存セレクタが見つからなかったカラムの一覧）。</param>
++    public sealed record BugReportContext(
++        string ActiveProfile,
++        int ColumnCount,
++        int EnabledExtensionCount,
++        double DpiScale,
++        string SettingsJson,
++        string DomDiagnosticsJson,
++        string DomSummary);
++
++    /// <summary>
++    /// 送信結果。
++    /// </summary>
++    public enum BugReportResult
++    {
++        Success,
++        NotConfigured,
++        CoolDown,
++        DailyLimit,
++        Duplicate,
++        ServerRateLimited,
++        Failed
++    }
++
++    /// <summary>
++    /// バグ報告（環境情報＋ユーザー記入内容）を Discord Webhook へ送信するサービス。
++    /// 連投防止のため、送信履歴を %AppData%\XColumn\bugreport_state.json に保存します。
++    /// （プロファイルを切り替えても回避できないよう、プロファイル単位ではなくアプリ共通で保持）
++    /// </summary>
++    public static class BugReportService
++    {
++        // ===== Constants =====
++
++        /// <summary>前回送信からの最低待機時間。</summary>
++        public static readonly TimeSpan CoolDown = TimeSpan.FromMinutes(10);
++
++        /// <summary>24時間あたりの最大送信回数。</summary>
++        public const int MaxPerDay = 3;
++
++        /// <summary>問題内容の最小文字数。</summary>
++        public const int MinDescriptionLength = 10;
++
++        /// <summary>問題内容の最大文字数（Discord embed の上限に収まるよう制限）。</summary>
++        public const int MaxDescriptionLength = 1500;
++
++        /// <summary>再現手順・連絡先の最大文字数（embed field の上限 1024 未満）。</summary>
++        public const int MaxStepsLength = 1000;
++        public const int MaxContactLength = 100;
++
++        /// <summary>
++        /// Webhook URL を格納する埋め込みリソース名。
++        /// リポジトリは公開のため、URL はソースに直書きせず gitignore 対象のファイルから埋め込む。
++        /// </summary>
++        private const string WebhookResourceName = "XColumn.bugreport.webhook";
++
++        private static readonly string StateFilePath = Path.Combine(
++            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
++            "XColumn", "bugreport_state.json");
++
++        private static readonly HttpClient _client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
++
++        /// <summary>二重送信防止フラグ（送信処理中は true）。</summary>
++        private static int _sending = 0;
++
++        // ===== Public Methods =====
++
++        /// <summary>
++        /// 送信先 Webhook が設定されているかどうか。
++        /// </summary>
++        public static bool IsConfigured => !string.IsNullOrEmpty(LoadWebhookUrl());
++
++        /// <summary>
++        /// 現在送信可能かを判定します。送信不可の場合は理由と残り待機時間を返します。
++        /// </summary>
++        public static (BugReportResult result, TimeSpan wait) CheckRateLimit()
++        {
++            var state = LoadState();
++            var now = DateTime.UtcNow;
++
++            // 24時間以内の履歴のみ数える
++            state.SentTimesUtc.RemoveAll(t => now - t > TimeSpan.FromHours(24));
++
++            if (state.SentTimesUtc.Count > 0)
++            {
++                var last = state.SentTimesUtc.Max();
++                var elapsed = now - last;
++                if (elapsed < CoolDown)
++                    return (BugReportResult.CoolDown, CoolDown - elapsed);
++            }
++
++            if (state.SentTimesUtc.Count >= MaxPerDay)
++            {
++                var oldest = state.SentTimesUtc.Min();
++                return (BugReportResult.DailyLimit, TimeSpan.FromHours(24) - (now - oldest));
++            }
++
++            return (BugReportResult.Success, TimeSpan.Zero);
++        }
++
++        /// <summary>
++        /// 環境情報を「項目名 → 値」の一覧として収集します。プレビュー表示と送信の両方で使用します。
++        /// </summary>
++        public static List<KeyValuePair<string, string>> CollectEnvironment(BugReportContext ctx)
++        {
++            var list = new List<KeyValuePair<string, string>>();
++            void Add(string key, Func<string> getter)
++            {
++                string value;
++                try { value = getter(); }
++                catch { value = "Unknown"; }
++                list.Add(new(key, value));
++            }
++
++            Add("XColumn", () =>
++            {
++                var ver = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "Unknown";
++                return $"{ver} ({(IsSelfContainedBuild() ? "Contained" : "FW依存")})";
++            });
++            Add("OS", GetWindowsVersionString);
++            Add(".NET", () => $"{RuntimeInformation.FrameworkDescription} / {RuntimeInformation.ProcessArchitecture}");
++            Add("WebView2", () => CoreWebView2Environment.GetAvailableBrowserVersionString() ?? "Not Found");
++            Add("CPU", () => $"{GetCpuName()} ({Environment.ProcessorCount} threads)");
++            Add("Memory", () =>
++            {
++                double totalGb = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1024d / 1024d / 1024d;
++                double usedMb = Process.GetCurrentProcess().WorkingSet64 / 1024d / 1024d;
++                return $"物理 {totalGb:F1} GB / XColumn使用 {usedMb:F0} MB";
++            });
++            Add("Display", () =>
++            {
++                var screens = System.Windows.Forms.Screen.AllScreens;
++                var parts = screens.Select(s =>
++                    $"{s.Bounds.Width}x{s.Bounds.Height}{(s.Primary ? "*" : "")}");
++                return $"{screens.Length}台 [{string.Join(", ", parts)}] / DPI {ctx.DpiScale * 100:F0}%";
++            });
++            Add("Language", () => $"{System.Globalization.CultureInfo.CurrentUICulture.Name}");
++            Add("Profile", () => ctx.ActiveProfile);
++            Add("Columns", () => ctx.ColumnCount.ToString());
++            Add("Extensions", () => ctx.EnabledExtensionCount.ToString());
++            Add("Uptime", () =>
++            {
++                var span = DateTime.Now - Process.GetCurrentProcess().StartTime;
++                return $"{(int)span.TotalHours}h {span.Minutes}m";
++            });
++
++            return list;
++        }
++
++        /// <summary>
++        /// バグ報告を送信します。連投制限・重複チェック・二重送信防止を行います。
++        /// </summary>
++        /// <param name="categoryKey">報告の種類キー（"Bug" / "Request" / "Other"）。</param>
++        /// <param name="description">問題の内容（必須）。</param>
++        /// <param name="steps">再現手順（任意）。</param>
++        /// <param name="contact">連絡先（任意）。</param>
++        /// <param name="attachSettings">設定JSONを添付するか。</param>
++        /// <param name="attachDom">画面構造(DOM)の診断情報を添付するか。</param>
++        /// <param name="ctx">MainWindow から渡された情報。</param>
++        public static async Task<(BugReportResult result, TimeSpan wait)> SendAsync(
++            string categoryKey, string description, string steps, string contact,
++            bool attachSettings, bool attachDom, BugReportContext ctx)
++        {
++            // 二重送信防止（ボタン連打で並行実行されないように）
++            if (Interlocked.Exchange(ref _sending, 1) == 1)
++                return (BugReportResult.CoolDown, CoolDown);
++
++            try
++            {
++                string? webhookUrl = LoadWebhookUrl();
++                if (string.IsNullOrEmpty(webhookUrl))
++                    return (BugReportResult.NotConfigured, TimeSpan.Zero);
++
++                var (limit, wait) = CheckRateLimit();
++                if (limit != BugReportResult.Success)
++                    return (limit, wait);
++
++                // 同一内容の再送信を防止
++                string hash = ComputeHash(description.Trim() + "\n" + steps.Trim());
++                var state = LoadState();
++                if (state.LastHash == hash)
++                    return (BugReportResult.Duplicate, TimeSpan.Zero);
++
++                // ---- payload 構築 ----
++                // 受信側（開発者）向けの表示は日本語で統一
++                string categoryLabel = categoryKey switch
++                {
++                    "Bug" => "不具合",
++                    "Request" => "要望",
++                    _ => "その他"
++                };
++                var env = CollectEnvironment(ctx);
++                var fields = new JsonArray();
++                foreach (var kv in env)
++                {
++                    fields.Add(new JsonObject
++                    {
++                        ["name"] = kv.Key,
++                        ["value"] = Truncate(kv.Value, 1000),
++                        ["inline"] = true
++                    });
++                }
++                if (attachDom && !string.IsNullOrWhiteSpace(ctx.DomSummary))
++                {
++                    fields.Add(new JsonObject
++                    {
++                        ["name"] = "DOM診断",
++                        ["value"] = Truncate(ctx.DomSummary, 1000),
++                        ["inline"] = false
++                    });
++                }
++                if (!string.IsNullOrWhiteSpace(steps))
++                {
++                    fields.Add(new JsonObject
++                    {
++                        ["name"] = "再現手順",
++                        ["value"] = Truncate(steps.Trim(), MaxStepsLength),
++                        ["inline"] = false
++                    });
++                }
++                if (!string.IsNullOrWhiteSpace(contact))
++                {
++                    fields.Add(new JsonObject
++                    {
++                        ["name"] = "連絡先",
++                        ["value"] = Truncate(contact.Trim(), MaxContactLength),
++                        ["inline"] = false
++                    });
++                }
++
++                var payload = new JsonObject
++                {
++                    ["username"] = "XColumn Bug Report",
++                    // ユーザー入力に @everyone 等が含まれてもメンションを発生させない
++                    ["allowed_mentions"] = new JsonObject { ["parse"] = new JsonArray() },
++                    ["embeds"] = new JsonArray
++                    {
++                        new JsonObject
++                        {
++                            ["title"] = $"[{categoryLabel}] {Truncate(FirstLine(description), 80)}",
++                            ["description"] = Truncate(description.Trim(), MaxDescriptionLength),
++                            ["color"] = categoryKey == "Bug" ? 0xE74C3C : 0x3498DB,
++                            ["fields"] = fields,
++                            ["timestamp"] = DateTime.UtcNow.ToString("o")
++                        }
++                    }
++                };
++
++                var jsonOptions = new JsonSerializerOptions
++                {
++                    Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
++                };
++
++                using var form = new MultipartFormDataContent();
++                form.Add(new StringContent(payload.ToJsonString(jsonOptions), Encoding.UTF8, "application/json"), "payload_json");
++
++                if (attachSettings && !string.IsNullOrEmpty(ctx.SettingsJson))
++                {
++                    var fileContent = new ByteArrayContent(Encoding.UTF8.GetBytes(ctx.SettingsJson));
++                    fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
++                    form.Add(fileContent, "files[0]", $"XColumn_Settings_{DateTime.Now:yyyyMMdd_HHmmss}.json");
++                }
++
++                if (attachDom && !string.IsNullOrEmpty(ctx.DomDiagnosticsJson))
++                {
++                    var domContent = new ByteArrayContent(Encoding.UTF8.GetBytes(ctx.DomDiagnosticsJson));
++                    domContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
++                    form.Add(domContent, "files[1]", $"XColumn_DomDiagnostics_{DateTime.Now:yyyyMMdd_HHmmss}.json");
++                }
++
++                // ---- 送信 ----
++                using var res = await _client.PostAsync(webhookUrl, form).ConfigureAwait(false);
++
++                if (res.StatusCode == (HttpStatusCode)429)
++                {
++                    // Discord 側のレート制限
++                    return (BugReportResult.ServerRateLimited, TimeSpan.FromMinutes(1));
++                }
++                if (!res.IsSuccessStatusCode)
++                {
++                    Logger.Log($"BugReport failed: {(int)res.StatusCode}");
++                    return (BugReportResult.Failed, TimeSpan.Zero);
++                }
++
++                // ---- 成功時のみ履歴を記録 ----
++                state.SentTimesUtc.RemoveAll(t => DateTime.UtcNow - t > TimeSpan.FromHours(24));
++                state.SentTimesUtc.Add(DateTime.UtcNow);
++                state.LastHash = hash;
++                SaveState(state);
++
++                return (BugReportResult.Success, TimeSpan.Zero);
++            }
++            catch (Exception ex)
++            {
++                Logger.Log($"BugReport exception: {ex.Message}");
++                return (BugReportResult.Failed, TimeSpan.Zero);
++            }
++            finally
++            {
++                Interlocked.Exchange(ref _sending, 0);
++            }
++        }
++
++        // ===== Private Methods =====
++
++        /// <summary>
++        /// 埋め込みリソースから Webhook URL を読み込みます。未設定なら null。
++        /// </summary>
++        private static string? LoadWebhookUrl()
++        {
++            try
++            {
++                using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(WebhookResourceName);
++                if (stream == null) return null;
++                using var reader = new StreamReader(stream);
++                string url = reader.ReadToEnd().Trim();
++                return url.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ? url : null;
++            }
++            catch
++            {
++                return null;
++            }
++        }
++
++        /// <summary>
++        /// Windows のバージョン（例: Windows 11 Pro 24H2 (26100.2605)）を取得します。
++        /// </summary>
++        private static string GetWindowsVersionString()
++        {
++            using var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion");
++            if (key == null) return Environment.OSVersion.ToString();
++
++            string product = key.GetValue("ProductName")?.ToString() ?? "Windows";
++            string display = key.GetValue("DisplayVersion")?.ToString() ?? "";
++            string build = key.GetValue("CurrentBuild")?.ToString() ?? "";
++            string ubr = key.GetValue("UBR")?.ToString() ?? "";
++
++            // Windows 11 でも ProductName が "Windows 10" のままなのでビルド番号で補正
++            if (int.TryParse(build, out int b) && b >= 22000)
++                product = product.Replace("Windows 10", "Windows 11");
++
++            return $"{product} {display} ({build}.{ubr})".Trim();
++        }
++
++        /// <summary>
++        /// CPU 名をレジストリから取得します。
++        /// </summary>
++        private static string GetCpuName()
++        {
++            using var key = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");
++            return key?.GetValue("ProcessorNameString")?.ToString()?.Trim() ?? "Unknown";
++        }
++
++        /// <summary>
++        /// 自己完結版ビルドかを判定します（MainWindow.Update.cs の IsSelfContainedBuild と同じ判定）。
++        /// </summary>
++        private static bool IsSelfContainedBuild()
++        {
++            var attr = Assembly.GetExecutingAssembly()
++                .GetCustomAttributes<AssemblyMetadataAttribute>()
++                .FirstOrDefault(a => string.Equals(a.Key, "BuildType", StringComparison.OrdinalIgnoreCase));
++            return string.Equals(attr?.Value, "true", StringComparison.OrdinalIgnoreCase);
++        }
++
++        private static string ComputeHash(string text)
++        {
++            byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(text));
++            return Convert.ToHexString(bytes);
++        }
++
++        private static string Truncate(string s, int max)
++            => string.IsNullOrEmpty(s) ? "-" : (s.Length <= max ? s : s.Substring(0, max - 1) + "…");
++
++        private static string FirstLine(string s)
++        {
++            string t = s.Trim();
++            int idx = t.IndexOfAny(new[] { '\r', '\n' });
++            return idx >= 0 ? t.Substring(0, idx) : t;
++        }
++
++        // ===== State (連投防止用の送信履歴) =====
++
++        private sealed class BugReportState
++        {
++            public List<DateTime> SentTimesUtc { get; set; } = new();
++            public string LastHash { get; set; } = "";
++        }
++
++        private static BugReportState LoadState()
++        {
++            try
++            {
++                if (File.Exists(StateFilePath))
++                {
++                    var json = File.ReadAllText(StateFilePath);
++                    return JsonSerializer.Deserialize<BugReportState>(json) ?? new BugReportState();
++                }
++            }
++            catch
++            {
++                // 破損時は初期化
++            }
++            return new BugReportState();
++        }
++
++        private static void SaveState(BugReportState state)
++        {
++            try
++            {
++                Directory.CreateDirectory(Path.GetDirectoryName(StateFilePath)!);
++                File.WriteAllText(StateFilePath, JsonSerializer.Serialize(state));
++            }
++            catch (Exception ex)
++            {
++                Logger.Log($"BugReport state save failed: {ex.Message}");
++            }
++        }
++    }
++}
+diff --git a/Views/BugReportWindow.xaml b/Views/BugReportWindow.xaml
+new file mode 100644
+index 0000000..82aee6c
+--- /dev/null
++++ b/Views/BugReportWindow.xaml
+@@ -0,0 +1,82 @@
++﻿<Window x:Class="XColumn.Views.BugReportWindow"
++        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
++        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
++        xmlns:ui="http://schemas.modernwpf.com/2019"
++        xmlns:p="clr-namespace:XColumn.Properties"
++        Title="{x:Static p:Resources.BugReport_Title}"
++        Width="560" SizeToContent="Height"
++        WindowStartupLocation="CenterOwner"
++        ResizeMode="NoResize"
++        Style="{StaticResource DefaultWindowStyle}"
++        Background="{DynamicResource SystemControlPageBackgroundChromeLowBrush}">
++    <Grid Margin="20">
++        <Grid.RowDefinitions>
++            <RowDefinition Height="Auto"/>
++            <!-- 説明 -->
++            <RowDefinition Height="Auto"/>
++            <!-- 種類 -->
++            <RowDefinition Height="Auto"/>
++            <!-- 内容 -->
++            <RowDefinition Height="Auto"/>
++            <!-- 再現手順 -->
++            <RowDefinition Height="Auto"/>
++            <!-- 連絡先 -->
++            <RowDefinition Height="Auto"/>
++            <!-- 添付/プレビュー -->
++            <RowDefinition Height="Auto"/>
++            <!-- ステータス -->
++            <RowDefinition Height="Auto"/>
++            <!-- ボタン -->
++        </Grid.RowDefinitions>
++
++        <TextBlock Grid.Row="0" Text="{x:Static p:Resources.BugReport_Intro}" TextWrapping="Wrap"
++                   Foreground="{DynamicResource SystemControlPageTextBaseHighBrush}" Margin="0,0,0,14"/>
++
++        <ComboBox Grid.Row="1" x:Name="CategoryCombo" Width="200" HorizontalAlignment="Left" Margin="0,0,0,12"
++                  ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Category}" SelectedIndex="0">
++            <ComboBoxItem Content="{x:Static p:Resources.BugReport_Category_Bug}" Tag="Bug"/>
++            <ComboBoxItem Content="{x:Static p:Resources.BugReport_Category_Request}" Tag="Request"/>
++            <ComboBoxItem Content="{x:Static p:Resources.BugReport_Category_Other}" Tag="Other"/>
++        </ComboBox>
++
++        <StackPanel Grid.Row="2" Margin="0,0,0,12">
++            <TextBox x:Name="DescriptionBox" Height="130" AcceptsReturn="True" TextWrapping="Wrap"
++                     VerticalScrollBarVisibility="Auto"
++                     ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Description}"
++                     ui:ControlHelper.PlaceholderText="{x:Static p:Resources.BugReport_Description_Placeholder}"
++                     TextChanged="Input_TextChanged"/>
++            <TextBlock x:Name="CharCountText" HorizontalAlignment="Right" FontSize="12" Margin="0,2,0,0"
++                       Foreground="{DynamicResource SystemControlPageTextBaseMediumBrush}"/>
++        </StackPanel>
++
++        <TextBox Grid.Row="3" x:Name="StepsBox" Height="80" AcceptsReturn="True" TextWrapping="Wrap"
++                 VerticalScrollBarVisibility="Auto" Margin="0,0,0,12"
++                 ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Steps}"
++                 ui:ControlHelper.PlaceholderText="{x:Static p:Resources.BugReport_Steps_Placeholder}"
++                 TextChanged="Input_TextChanged"/>
++
++        <TextBox Grid.Row="4" x:Name="ContactBox" Margin="0,0,0,12"
++                 ui:ControlHelper.Header="{x:Static p:Resources.BugReport_Contact}"
++                 ui:ControlHelper.PlaceholderText="{x:Static p:Resources.BugReport_Contact_Placeholder}"/>
++
++        <StackPanel Grid.Row="5" Margin="0,0,0,8">
++            <CheckBox x:Name="AttachDomCheck" Content="{x:Static p:Resources.BugReport_AttachDom}" IsChecked="True" Margin="0,0,0,4"/>
++            <CheckBox x:Name="AttachSettingsCheck" Content="{x:Static p:Resources.BugReport_AttachSettings}"/>
++            <Expander Header="{x:Static p:Resources.BugReport_Preview}" Margin="0,8,0,0">
++                <TextBox x:Name="PreviewBox" IsReadOnly="True" Height="160" FontFamily="Consolas" FontSize="12"
++                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0"/>
++            </Expander>
++        </StackPanel>
++
++        <TextBlock Grid.Row="6" x:Name="StatusText" TextWrapping="Wrap" Margin="0,6,0,0"
++                   Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}" Visibility="Collapsed"/>
++
++        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
++            <ui:ProgressRing x:Name="SendingRing" Width="20" Height="20" Margin="0,0,12,0" IsActive="False"/>
++            <Button x:Name="SendButton" Content="{x:Static p:Resources.BugReport_Send}" Width="110" Height="34"
++                    Style="{StaticResource AccentButtonStyle}" Click="Send_Click" IsEnabled="False"/>
++            <Button Content="{x:Static p:Resources.Common_Cancel}" Width="110" Height="34" Margin="10,0,0,0"
++                    IsCancel="True" Click="Cancel_Click"/>
++        </StackPanel>
++    </Grid>
++</Window>
+diff --git a/Views/BugReportWindow.xaml.cs b/Views/BugReportWindow.xaml.cs
+new file mode 100644
+index 0000000..f94f4dd
+--- /dev/null
++++ b/Views/BugReportWindow.xaml.cs
+@@ -0,0 +1,216 @@
++﻿using System.Text;
++using System.Windows;
++using System.Windows.Controls;
++using System.Windows.Threading;
++using XColumn.Services;
++
++namespace XColumn.Views
++{
++    /// <summary>
++    /// バグ報告ウィンドウ。問題内容の入力欄と、送信される環境情報のプレビューを表示し、
++    /// BugReportService 経由で送信します。連打・連投は Service 側とUI側の両方で抑止します。
++    /// </summary>
++    public partial class BugReportWindow : Window
++    {
++        // ===== Fields =====
++
++        private readonly BugReportContext _context;
++
++        /// <summary>送信処理中フラグ（UI側の二重押し防止）。</summary>
++        private bool _isSending = false;
++
++        /// <summary>待機中の残り時間表示を更新するタイマー。</summary>
++        /// <summary>直前の送信失敗メッセージ（入力を変更するまで表示し続ける）。</summary>
++        private string? _stickyMessage = null;
++
++        /// <summary>同一内容エラー時は、入力を変更するまで送信不可にする。</summary>
++        private bool _blockUntilEdit = false;
++
++        private readonly DispatcherTimer _waitTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
++
++        // ===== Constructor =====
++
++        /// <summary>
++        /// ウィンドウを初期化します。
++        /// </summary>
++        /// <param name="context">MainWindow から渡される環境・設定情報。</param>
++        public BugReportWindow(BugReportContext context)
++        {
++            InitializeComponent();
++            _context = context;
++
++            DescriptionBox.MaxLength = BugReportService.MaxDescriptionLength;
++            StepsBox.MaxLength = BugReportService.MaxStepsLength;
++            ContactBox.MaxLength = BugReportService.MaxContactLength;
++
++            _waitTimer.Tick += (_, _) => UpdateSendState();
++            Loaded += BugReportWindow_Loaded;
++            Closed += (_, _) => _waitTimer.Stop();
++        }
++
++        // ===== Event Handlers =====
++
++        private void BugReportWindow_Loaded(object sender, RoutedEventArgs e)
++        {
++            // 送信される環境情報をプレビュー表示（何が送られるかをユーザーが確認できるように）
++            var sb = new StringBuilder();
++            foreach (var kv in BugReportService.CollectEnvironment(_context))
++                sb.AppendLine($"{kv.Key}: {kv.Value}");
++
++            // DOM診断の要約（添付ファイルの中身は data-testid やリンク先などの構造情報のみ）
++            sb.AppendLine();
++            sb.AppendLine($"[{Properties.Resources.BugReport_DomSection}]");
++            sb.AppendLine(string.IsNullOrWhiteSpace(_context.DomSummary) ? "-" : _context.DomSummary);
++            PreviewBox.Text = sb.ToString();
++
++            // 診断情報が取れなかった場合（Xのカラムが無い等）は添付チェックを無効化
++            if (string.IsNullOrEmpty(_context.DomDiagnosticsJson))
++            {
++                AttachDomCheck.IsChecked = false;
++                AttachDomCheck.IsEnabled = false;
++            }
++
++            UpdateSendState();
++            _waitTimer.Start();
++            DescriptionBox.Focus();
++        }
++
++        private void Input_TextChanged(object sender, TextChangedEventArgs e)
++        {
++            _stickyMessage = null;
++            _blockUntilEdit = false;
++            UpdateSendState();
++        }
++
++        /// <summary>
++        /// 「送信」ボタンクリック時の処理。
++        /// </summary>
++        private async void Send_Click(object sender, RoutedEventArgs e)
++        {
++            if (_isSending) return;
++            _isSending = true;
++            SetBusy(true);
++
++            try
++            {
++                string categoryKey = (CategoryCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Other";
++
++                var (result, wait) = await BugReportService.SendAsync(
++                    categoryKey,
++                    DescriptionBox.Text,
++                    StepsBox.Text,
++                    ContactBox.Text,
++                    AttachSettingsCheck.IsChecked == true,
++                    AttachDomCheck.IsChecked == true,
++                    _context);
++
++                if (result == BugReportResult.Success)
++                {
++                    MessageWindow.Show(this,
++                        Properties.Resources.BugReport_Msg_Sent,
++                        Properties.Resources.Information,
++                        MessageBoxButton.OK, MessageBoxImage.Information);
++                    Close();
++                    return;
++                }
++
++                _stickyMessage = GetResultMessage(result, wait);
++                _blockUntilEdit = result == BugReportResult.Duplicate;
++            }
++            finally
++            {
++                _isSending = false;
++                SetBusy(false);
++                UpdateSendState();
++            }
++        }
++
++        private void Cancel_Click(object sender, RoutedEventArgs e)
++        {
++            Close();
++        }
++
++        // ===== Private Methods =====
++
++        /// <summary>
++        /// 入力内容と連投制限の状態から、送信ボタンの有効/無効と案内文を更新します。
++        /// </summary>
++        private void UpdateSendState()
++        {
++            int len = DescriptionBox.Text.Trim().Length;
++            CharCountText.Text = $"{len} / {BugReportService.MaxDescriptionLength}";
++
++            if (_isSending) return;
++
++            if (!BugReportService.IsConfigured)
++            {
++                ShowStatus(Properties.Resources.BugReport_Msg_NotConfigured);
++                SendButton.IsEnabled = false;
++                _waitTimer.Stop();
++                return;
++            }
++
++            var (limit, wait) = BugReportService.CheckRateLimit();
++            if (limit != BugReportResult.Success)
++            {
++                ShowStatus(GetResultMessage(limit, wait));
++                SendButton.IsEnabled = false;
++                return;
++            }
++
++            if (len < BugReportService.MinDescriptionLength)
++            {
++                ShowStatus(string.Format(Properties.Resources.BugReport_Msg_TooShort, BugReportService.MinDescriptionLength));
++                SendButton.IsEnabled = false;
++                return;
++            }
++
++            if (_stickyMessage != null) ShowStatus(_stickyMessage);
++            else HideStatus();
++            SendButton.IsEnabled = !_blockUntilEdit;
++        }
++
++        /// <summary>
++        /// 送信結果を表示用メッセージに変換します。
++        /// </summary>
++        private static string GetResultMessage(BugReportResult result, TimeSpan wait)
++        {
++            string waitText = wait.TotalMinutes >= 60
++                ? $"{(int)wait.TotalHours}h {wait.Minutes}m"
++                : $"{(int)wait.TotalMinutes}:{wait.Seconds:D2}";
++
++            return result switch
++            {
++                BugReportResult.NotConfigured => Properties.Resources.BugReport_Msg_NotConfigured,
++                BugReportResult.CoolDown => string.Format(Properties.Resources.BugReport_Msg_CoolDown, waitText),
++                BugReportResult.DailyLimit => string.Format(Properties.Resources.BugReport_Msg_DailyLimit, BugReportService.MaxPerDay, waitText),
++                BugReportResult.Duplicate => Properties.Resources.BugReport_Msg_Duplicate,
++                BugReportResult.ServerRateLimited => Properties.Resources.BugReport_Msg_ServerBusy,
++                _ => Properties.Resources.BugReport_Msg_Failed
++            };
++        }
++
++        private void SetBusy(bool busy)
++        {
++            SendButton.IsEnabled = !busy;
++            SendingRing.IsActive = busy;
++            DescriptionBox.IsReadOnly = busy;
++            StepsBox.IsReadOnly = busy;
++            ContactBox.IsReadOnly = busy;
++            CategoryCombo.IsEnabled = !busy;
++            AttachSettingsCheck.IsEnabled = !busy;
++            AttachDomCheck.IsEnabled = !busy && !string.IsNullOrEmpty(_context.DomDiagnosticsJson);
++        }
++
++        private void ShowStatus(string message)
++        {
++            StatusText.Text = message;
++            StatusText.Visibility = Visibility.Visible;
++        }
++
++        private void HideStatus()
++        {
++            StatusText.Visibility = Visibility.Collapsed;
++        }
++    }
++}
+diff --git a/Views/MainWindow.Debug.cs b/Views/MainWindow.Debug.cs
+index 8628c1c..42bd502 100644
+--- a/Views/MainWindow.Debug.cs
++++ b/Views/MainWindow.Debug.cs
+@@ -1,11 +1,15 @@
+ ﻿using System.IO;
+ using System.Reflection;
+ using System.Text.Json;
++using System.Text.Json.Nodes;
+ using System.Text.Encodings.Web;
+ using System.Text.Unicode;
+ using System.Windows;
+ using Microsoft.Web.WebView2.Core;
++using XColumn.Helpers;
+ using XColumn.Models;
++using XColumn.Scripts;
++using XColumn.Services;
+ 
+ namespace XColumn.Views
+ {
+@@ -99,5 +103,146 @@ namespace XColumn.Views
+                     MessageBoxImage.Error);
+             }
+         }
++
++        /// <summary>
++        /// 「不具合を報告」メニュークリック時の処理。
++        /// 環境情報・DOM診断・（任意添付用の）設定JSONを用意して、バグ報告ウィンドウを表示します。
++        /// </summary>
++        private async void BugReport_Click(object sender, RoutedEventArgs e)
++        {
++            // 診断収集中にメニューを連打されても多重に開かないようにする
++            if (_isOpeningBugReport) return;
++            _isOpeningBugReport = true;
++
++            try
++            {
++                // ExportDebugInfo_Click と同じく、現在のUI状態から設定値を構築する
++                var currentSettings = new AppSettings();
++                CollectCurrentSettings(currentSettings);
++
++                var options = new JsonSerializerOptions
++                {
++                    WriteIndented = true,
++                    Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
++                };
++                string settingsJson = JsonSerializer.Serialize(currentSettings, options);
++
++                double dpiScale = System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleX;
++
++                // 各カラムの画面構造を診断（X側のUI変更でセレクタが外れていないかの調査用）
++                var (domJson, domSummary) = await CollectDomDiagnosticsAsync();
++
++                var ctx = new BugReportContext(
++                    ActiveProfile: _activeProfileName,
++                    ColumnCount: currentSettings.Columns.Count,
++                    EnabledExtensionCount: currentSettings.Extensions.Count(x => x.IsEnabled),
++                    DpiScale: dpiScale,
++                    SettingsJson: settingsJson,
++                    DomDiagnosticsJson: domJson,
++                    DomSummary: domSummary);
++
++                var dlg = new BugReportWindow(ctx) { Owner = this };
++                dlg.ShowDialog();
++            }
++            catch (Exception ex)
++            {
++                MessageWindow.Show(
++                    string.Format(Properties.Resources.Msg_Err_DebugExportFailed, ex.Message),
++                    Properties.Resources.Error,
++                    MessageBoxButton.OK,
++                    MessageBoxImage.Error);
++            }
++            finally
++            {
++                _isOpeningBugReport = false;
++            }
++        }
++
++        /// <summary>バグ報告ウィンドウを準備中かどうか（多重起動防止）。</summary>
++        private bool _isOpeningBugReport = false;
++
++        /// <summary>
++        /// 開いている X のカラム（最大10件）で DOM 診断スクリプトを実行し、
++        /// 結果のJSONと要約文字列を返します。休止中・X以外のカラム・3秒以内に応答しなかったカラムはスキップします。
++        /// </summary>
++        /// <returns>(診断結果JSON, 要約)。対象カラムが無い場合は両方とも空文字。</returns>
++        private async Task<(string json, string summary)> CollectDomDiagnosticsAsync()
++        {
++            // 要約に載せる「XColumnが依存している主要セレクタ」
++            string[] coreKeys = { "bannerHeader", "primaryColumn", "profileLink", "cellInnerDiv" };
++            string[] listKeys = { "editListButton", "membersLink", "backButton" };
++
++            var results = new JsonArray();
++            var summary = new List<string>();
++
++            // 対象カラムのスクリプトを並列実行し、全体で最大3秒だけ待つ
++            var jobs = new List<(int index, Task<string> task)>();
++            int index = 0;
++            foreach (var col in Columns.ToList())
++            {
++                index++;
++                if (index > 10) break;
++
++                var core = col.AssociatedWebView?.CoreWebView2;
++                if (core == null || col.IsSuspended) continue;
++
++                string src = core.Source ?? "";
++                if (!(src.Contains("x.com") || src.Contains("twitter.com"))) continue;
++
++                try
++                {
++                    jobs.Add((index, core.ExecuteScriptAsync(ScriptDefinitions.ScriptCollectDomDiagnostics)));
++                }
++                catch (Exception ex)
++                {
++                    Logger.Log($"[BugReport] DOM diagnostics start failed (col {index}): {ex.Message}");
++                }
++            }
++
++            if (jobs.Count == 0) return ("", "");
++            await Task.WhenAny(Task.WhenAll(jobs.Select(j => j.task)), Task.Delay(3000));
++
++            foreach (var (colIndex, task) in jobs)
++            {
++                // 時間内に終わらなかった・失敗したカラムはスキップ
++                if (task.Status != TaskStatus.RanToCompletion) continue;
++
++                try
++                {
++                    // スクリプトは JSON.stringify した文字列を返すため、二重にデコードする
++                    string? inner = JsonSerializer.Deserialize<string>(task.Result);
++                    if (string.IsNullOrEmpty(inner)) continue;
++
++                    var node = JsonNode.Parse(inner)?.AsObject();
++                    if (node == null) continue;
++                    node["column"] = colIndex;
++                    results.Add(node);
++
++                    // 0件だった依存セレクタを要約に載せる（リストページではリスト用セレクタも確認）
++                    string url = node["url"]?.ToString() ?? "";
++                    var keys = url.Contains("/lists/") ? coreKeys.Concat(listKeys) : coreKeys;
++                    var checks = node["checks"]?.AsObject();
++                    var missing = keys.Where(k =>
++                        checks?[k] is JsonValue v && v.TryGetValue<int>(out int n) && n == 0).ToList();
++
++                    summary.Add(missing.Count == 0
++                        ? $"#{colIndex} {url}: OK"
++                        : $"#{colIndex} {url}: 未検出 = {string.Join(", ", missing)}");
++                }
++                catch (Exception ex)
++                {
++                    Logger.Log($"[BugReport] DOM diagnostics parse failed (col {colIndex}): {ex.Message}");
++                }
++            }
++
++            if (results.Count == 0) return ("", "");
++
++            var options = new JsonSerializerOptions
++            {
++                WriteIndented = true,
++                Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
++            };
++            return (results.ToJsonString(options), string.Join("\n", summary));
++        }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/Views/MainWindow.WebView.cs b/Views/MainWindow.WebView.cs
+index 1562dc3..ed33cab 100644
+--- a/Views/MainWindow.WebView.cs
++++ b/Views/MainWindow.WebView.cs
+@@ -451,6 +451,13 @@ namespace XColumn.Views
+                             // ScriptDefinitionsからスクリプトを取得して実行
+                             string result = await wv2.ExecuteScriptAsync(ScriptDefinitions.ScriptClickListButton);
+ 
++                            // 新Web版: アカウントメニューを開いた直後('pending')は、描画を待って再実行する
++                            for (int retry = 0; retry < 3 && result.Contains("pending"); retry++)
++                            {
++                                await Task.Delay(700);
++                                result = await wv2.ExecuteScriptAsync(ScriptDefinitions.ScriptClickListButton);
++                            }
++
+                             // クリックに成功したらフラグをオフにする
+                             if (result.Contains("clicked"))
+                             {
+diff --git a/Views/MainWindow.xaml b/Views/MainWindow.xaml
+index 6038878..888116b 100644
+--- a/Views/MainWindow.xaml
++++ b/Views/MainWindow.xaml
+@@ -124,6 +124,8 @@
+                     <MenuItem Header="{x:Static p:Resources.Menu_Support}" 
+                               Click="Support_Click"/>
+                     <Separator/>
++                    <MenuItem Header="{x:Static p:Resources.Menu_BugReport}" 
++                              Click="BugReport_Click"/>
+                     <MenuItem Header="{x:Static p:Resources.Menu_DebugInfo}" 
+                               Click="ExportDebugInfo_Click"/>
+                     <Separator/>
+diff --git a/XColumn.csproj b/XColumn.csproj
+index d9d54a4..d7e62a4 100644
+--- a/XColumn.csproj
++++ b/XColumn.csproj
+@@ -20,6 +20,8 @@
+ 	<ItemGroup>
+ 		<Content Include="XColumn.ico" />
+ 		<AssemblyMetadata Include="BuildType" Value="$(SelfContained)" />
++		<!-- バグ報告の送信先Webhook（gitignore対象。ファイルが無ければ機能は「未設定」扱い） -->
++		<EmbeddedResource Include="bugreport.webhook" LogicalName="XColumn.bugreport.webhook" Condition="Exists('bugreport.webhook')" />
+ 	</ItemGroup>
+ 
+ 	<ItemGroup>

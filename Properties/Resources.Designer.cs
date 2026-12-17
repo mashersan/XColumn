@@ -2832,5 +2832,239 @@ namespace XColumn.Properties {
                 return ResourceManager.GetString("UserId", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   不具合を報告... に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Menu_BugReport {
+            get {
+                return ResourceManager.GetString("Menu_BugReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   不具合の報告 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Title {
+            get {
+                return ResourceManager.GetString("BugReport_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   発生した問題の内容を記入して送信してください。送信内容は開発者のみが確認します。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Intro {
+            get {
+                return ResourceManager.GetString("BugReport_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   種類 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Category {
+            get {
+                return ResourceManager.GetString("BugReport_Category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   不具合 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Category_Bug {
+            get {
+                return ResourceManager.GetString("BugReport_Category_Bug", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   要望 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Category_Request {
+            get {
+                return ResourceManager.GetString("BugReport_Category_Request", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   その他 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Category_Other {
+            get {
+                return ResourceManager.GetString("BugReport_Category_Other", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   問題の内容（必須） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Description {
+            get {
+                return ResourceManager.GetString("BugReport_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   例: リストカラムをスクロールすると位置が先頭に戻る に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Description_Placeholder {
+            get {
+                return ResourceManager.GetString("BugReport_Description_Placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   再現手順（任意） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Steps {
+            get {
+                return ResourceManager.GetString("BugReport_Steps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   例: 1. リストカラムを追加 2. 下にスクロール 3. 別カラムをクリック に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Steps_Placeholder {
+            get {
+                return ResourceManager.GetString("BugReport_Steps_Placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   連絡先（任意・返信が必要な場合のみ） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Contact {
+            get {
+                return ResourceManager.GetString("BugReport_Contact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   XのIDやメールアドレスなど に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Contact_Placeholder {
+            get {
+                return ResourceManager.GetString("BugReport_Contact_Placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   設定情報（カラム構成・URL等）をファイルとして添付する に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_AttachSettings {
+            get {
+                return ResourceManager.GetString("BugReport_AttachSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   送信される環境情報を確認 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Preview {
+            get {
+                return ResourceManager.GetString("BugReport_Preview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   送信 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Send {
+            get {
+                return ResourceManager.GetString("BugReport_Send", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   報告を送信しました。ご協力ありがとうございます。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_Sent {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_Sent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   このビルドでは報告の送信先が設定されていません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_NotConfigured {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_NotConfigured", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   問題の内容を{0}文字以上で入力してください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_TooShort {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_TooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   連続送信を防ぐため、次の送信まで {0} お待ちください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_CoolDown {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_CoolDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   送信は24時間あたり{0}回までです。あと {1} で送信できます。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_DailyLimit {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_DailyLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   前回と同じ内容は送信できません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_Duplicate {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_Duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   送信先が混み合っています。しばらくしてから再度お試しください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_ServerBusy {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_ServerBusy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   送信に失敗しました。ネットワーク接続を確認してください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_Msg_Failed {
+            get {
+                return ResourceManager.GetString("BugReport_Msg_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   画面構造の診断情報を添付する（推奨・ユーザー名や投稿内容は含みません） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_AttachDom {
+            get {
+                return ResourceManager.GetString("BugReport_AttachDom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   画面構造の診断 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string BugReport_DomSection {
+            get {
+                return ResourceManager.GetString("BugReport_DomSection", resourceCulture);
+            }
+        }
     }
 }

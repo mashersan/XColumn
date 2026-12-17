@@ -451,6 +451,13 @@ namespace XColumn.Views
                             // ScriptDefinitionsからスクリプトを取得して実行
                             string result = await wv2.ExecuteScriptAsync(ScriptDefinitions.ScriptClickListButton);
 
+                            // 新Web版: アカウントメニューを開いた直後('pending')は、描画を待って再実行する
+                            for (int retry = 0; retry < 3 && result.Contains("pending"); retry++)
+                            {
+                                await Task.Delay(700);
+                                result = await wv2.ExecuteScriptAsync(ScriptDefinitions.ScriptClickListButton);
+                            }
+
                             // クリックに成功したらフラグをオフにする
                             if (result.Contains("clicked"))
                             {

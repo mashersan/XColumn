@@ -124,6 +124,8 @@
                     <MenuItem Header="{x:Static p:Resources.Menu_Support}" 
                               Click="Support_Click"/>
                     <Separator/>
+                    <MenuItem Header="{x:Static p:Resources.Menu_BugReport}" 
+                              Click="BugReport_Click"/>
                     <MenuItem Header="{x:Static p:Resources.Menu_DebugInfo}" 
                               Click="ExportDebugInfo_Click"/>
                     <Separator/>
