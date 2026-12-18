@@ -30,11 +30,13 @@ namespace XColumn.Scripts
             [data-testid='primaryColumn'] [data-testid='app-bar-back-button'] { display: none !important; }
             [data-testid='primaryColumn'] { padding-top: 0 !important; }
 
-            /* ---- 新Web版（body.List / data-cpft-timeline 構造） ---- */
+            /* ---- 新Web版（data-cpft-timeline 構造） ---- */
+            /* ※ body の class（List）はページ内遷移で更新されない場合があるため条件に使わない。
+                  リストページかどうかは C# 側（ApplyCustomCss の url.Contains(""/lists/"")）で判定済み。 */
             /* リスト情報ブロック（バナー・リスト名・作成者・メンバー/フォロワー・フォローボタン） */
-            body.List [data-cpft-timeline] > div:has(a[href$='/members']) { display: none !important; }
+            [data-cpft-timeline] > div:has(a[href$='/members']) { display: none !important; }
             /* 上部バーの「戻る」ボタン（言語に依存しないよう位置で指定。狭幅/広幅の2系統どちらも対象） */
-            body.List main [data-top-chrome] > div > div:first-child > button { display: none !important; }
+            main [data-top-chrome] > div > div:first-child > button { display: none !important; }
         ";
 
         /// <summary>右サイドバーを非表示にするCSS定義。</summary>
@@ -1025,7 +1027,18 @@ namespace XColumn.Scripts
                     cellInnerDiv:     q('[data-testid=""cellInnerDiv""]'),
                     tweet:            q('article[data-testid=""tweet""]'),
                     socialContext:    q('[data-testid=""socialContext""]'),
-                    videoPlayer:      q('[data-testid=""videoPlayer""]')
+                    videoPlayer:      q('[data-testid=""videoPlayer""]'),
+
+                    // ---- 新Web版（data-testid 無し）でXColumnが依存しているセレクタ ----
+                    appFrame:         q('[data-app-frame]'),
+                    appFrameNav:      q('[data-app-frame-nav]'),
+                    bottomBar:        q('nav[data-bottom-bar]'),
+                    cpftTimeline:     q('[data-cpft-timeline]'),
+                    timelineItem:     q('[data-cpft-timeline] li[data-index]'),
+                    postArticle:      q('[role=""article""][data-href]'),
+                    topChrome:        q('main [data-top-chrome]'),
+                    listInfo:         q('[data-cpft-timeline] > div:has(a[href$=""/members""])'),
+                    accountMenuBtn:   q('[data-page-header] button:has(.x-avatar)')
                 };
 
                 const landmarks = {

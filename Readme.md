@@ -50,7 +50,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 ## 🚀 使い方
 
 ### ダウンロード
-* [v1.55.0(2026.12.17)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.1(2026.12.18)](https://github.com/mashersan/XColumn/releases)
 ### 基本操作
 1.  `XColumn.exe` を実行します。
 2.  **プロファイル**: 必要に応じて「新規」ボタンでプロファイルを作成します（デフォルトでも使用可能です）。
@@ -95,6 +95,11 @@ Chromeウェブストアの拡張機能をXColumnで使用するには、以下�
 5.  ビルドして実行します。
 
 ## 更新履歴
+### v1.55.1 (2026/12/18)
+- 🐛 バグ修正: 新しいWeb版になったアカウントで、設定のフォントサイズを指定していると、ポスト入力欄のカーソルが入力した文字とずれた位置に表示される問題を修正しました（見えている文字とカーソルで文字サイズ・行間が揃っていなかったことが原因です）。
+- 🐛 バグ修正: 新しいWeb版になったアカウントで、「リスト(一覧)」から開いたリストや別プロファイルのリストカラムなど、ページ内の移動で表示したリストで「リストヘッダーの簡略化」が効かない場合がある問題を修正しました。
+- 🚀 機能改善: 不具合の報告に添付される「画面構造の診断情報」を、新しいWeb版の画面構成に対応させました。従来版と新しいWeb版のどちらで表示されているかも記録されるようになり、原因の特定がしやすくなります。
+
 ### v1.55.0 (2026/12/17)
 - ✨ 機能追加: 「ヘルプ」→「不具合を報告...」を追加しました。問題の内容（必須）・再現手順・連絡先（任意）を記入して、開発者へ直接送信できます。XColumnのバージョン・OS・WebView2・ディスプレイ構成などの環境情報は自動で添付され、送信前に内容を確認できます。いたずらや誤操作による連続送信を防ぐため、送信は10分間隔・24時間あたり3回までに制限され、同じ内容は再送信できません。
 - ✨ 機能追加: 不具合の報告に「画面構造の診断情報」を自動で添付するようにしました（既定ON・送信前にOFF可）。X側の仕様変更で機能が効かなくなった原因を特定するためのもので、URLのユーザー名は伏せ字にし、ポストの本文や表示名は収集しません。設定情報（カラム構成など）の添付は任意です（既定OFF）。
@@ -231,7 +236,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 ## 🚀 How to Use
 
 ### Download
-* [v1.55.0(2026.12.17)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.1(2026.12.18)](https://github.com/mashersan/XColumn/releases)
 ### Basic Operations
 1.  Run `XColumn.exe`.
 2.  **Profiles**: Create a new profile with the "New" button if needed (the Default profile is also available).
@@ -276,6 +281,11 @@ To use Chrome Web Store extensions in XColumn, add them using one of the followi
 5.  Build and run.
 
 ## Update History
+### v1.55.1 (2026/12/18)
+- 🐛 Bug fix: Fixed an issue on accounts using the new X web app where, with a font size set in Settings, the cursor in the post input box was shown out of place relative to the typed text (the visible text and the cursor did not share the same font size and line height).
+- 🐛 Bug fix: Fixed an issue on accounts using the new X web app where "Simplify list header" sometimes did not work for lists reached by in-page navigation, such as lists opened from "List(automatic transition)" or list columns from another profile.
+- 🚀 Improvement: The "page structure diagnostics" attached to bug reports now support the layout of the new X web app. Reports also record whether the column was showing the previous or the new web app, making causes easier to identify.
+
 ### v1.55.0 (2026/12/17)
 - ✨ Feature: Added "Help" -> "Report a Bug...". Enter a description of the problem (required), steps to reproduce and contact info (optional), and send it directly to the developer. Environment information such as the XColumn version, OS, WebView2 and display configuration is attached automatically, and you can review it before sending. To prevent spam and accidental repeats, reports are limited to one every 10 minutes and three per 24 hours, and the same content cannot be sent twice.
 - ✨ Feature: Bug reports now automatically include "page structure diagnostics" (ON by default; can be turned off before sending). This helps identify why a feature stopped working after a change on X's side. Usernames in URLs are masked, and post text and display names are not collected. Attaching your settings (column layout, etc.) is optional (OFF by default).

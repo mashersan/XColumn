@@ -168,9 +168,11 @@ namespace XColumn.Views
         /// <returns>(診断結果JSON, 要約)。対象カラムが無い場合は両方とも空文字。</returns>
         private async Task<(string json, string summary)> CollectDomDiagnosticsAsync()
         {
-            // 要約に載せる「XColumnが依存している主要セレクタ」
+            // 要約に載せる「XColumnが依存している主要セレクタ」（旧Web版 / 新Web版）
             string[] coreKeys = { "bannerHeader", "primaryColumn", "profileLink", "cellInnerDiv" };
             string[] listKeys = { "editListButton", "membersLink", "backButton" };
+            string[] newCoreKeys = { "appFrameNav", "cpftTimeline", "timelineItem", "postArticle" };
+            string[] newListKeys = { "listInfo", "topChrome" };
 
             var results = new JsonArray();
             var summary = new List<string>();
@@ -218,16 +220,34 @@ namespace XColumn.Views
                     node["column"] = colIndex;
                     results.Add(node);
 
-                    // 0件だった依存セレクタを要約に載せる（リストページではリスト用セレクタも確認）
                     string url = node["url"]?.ToString() ?? "";
-                    var keys = url.Contains("/lists/") ? coreKeys.Concat(listKeys) : coreKeys;
                     var checks = node["checks"]?.AsObject();
-                    var missing = keys.Where(k =>
-                        checks?[k] is JsonValue v && v.TryGetValue<int>(out int n) && n == 0).ToList();
+                    int CountOf(string key) =>
+                        checks?[key] is JsonValue v && v.TryGetValue<int>(out int n) ? n : -1;
 
+                    // 新Web版かどうか（data-app-frame の有無で判定）
+                    bool isNewUi = CountOf("appFrame") > 0;
+                    string uiLabel = isNewUi ? "新UI" : "旧UI";
+                    string bodyClass = node["bodyClass"]?.ToString() ?? "";
+
+                    // 投稿画面などはタイムラインが無いため判定を省略
+                    if (url.Contains("/compose/") || url.Contains("/status/") || url.Contains("/settings"))
+                    {
+                        summary.Add($"#{colIndex} [{uiLabel}] {url}: 判定対象外のページ");
+                        continue;
+                    }
+
+                    // 0件だった依存セレクタを要約に載せる（リストページではリスト用セレクタも確認）
+                    bool isList = url.Contains("/lists/");
+                    var keys = isNewUi
+                        ? (isList ? newCoreKeys.Concat(newListKeys) : newCoreKeys)
+                        : (isList ? coreKeys.Concat(listKeys) : coreKeys);
+                    var missing = keys.Where(k => CountOf(k) == 0).ToList();
+
+                    string head = $"#{colIndex} [{uiLabel}] {url} (body: {bodyClass})";
                     summary.Add(missing.Count == 0
-                        ? $"#{colIndex} {url}: OK"
-                        : $"#{colIndex} {url}: 未検出 = {string.Join(", ", missing)}");
+                        ? $"{head}: OK"
+                        : $"{head}: 未検出 = {string.Join(", ", missing)}");
                 }
                 catch (Exception ex)
                 {

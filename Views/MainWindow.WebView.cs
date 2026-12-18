@@ -1070,9 +1070,11 @@ namespace XColumn.Views
                 }
 
                 // 2. フォントサイズ設定
+                // ※ textarea も対象に含める。新Web版の投稿欄は「透明な textarea（カーソル）＋文字表示用の span」
+                //    の重ね表示のため、span だけ文字サイズ・行間を変えるとカーソル位置がずれる。
                 if (_appFontSize > 0)
                 {
-                    cssToInject += $@"html {{ font-size: {_appFontSize}px !important; }} body {{ font-size: {_appFontSize}px !important; }} div[dir='auto'], span, p, a, [data-testid='tweetText'] span, [data-testid='user-cell'] span {{ font-size: {_appFontSize}px !important; line-height: 1.4 !important; }} ";
+                    cssToInject += $@"html {{ font-size: {_appFontSize}px !important; }} body {{ font-size: {_appFontSize}px !important; }} div[dir='auto'], span, p, a, textarea, [data-testid='tweetText'] span, [data-testid='user-cell'] span {{ font-size: {_appFontSize}px !important; line-height: 1.4 !important; }} ";
                 }
 
                 // 3. カラムごとの設定 (RT非表示)
