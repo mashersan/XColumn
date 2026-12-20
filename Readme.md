@@ -50,7 +50,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 ## 🚀 使い方
 
 ### ダウンロード
-* [v1.55.2(2026.12.20)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.3(2026.12.20)](https://github.com/mashersan/XColumn/releases)
 ### 基本操作
 1.  `XColumn.exe` を実行します。
 2.  **プロファイル**: 必要に応じて「新規」ボタンでプロファイルを作成します（デフォルトでも使用可能です）。
@@ -95,6 +95,10 @@ Chromeウェブストアの拡張機能をXColumnで使用するには、以下�
 5.  ビルドして実行します。
 
 ## 更新履歴
+### v1.55.3 (2026/12/20)
+- 🐛 バグ修正: 新しいWeb版になったアカウントで、自分で作成したリストでは「リストヘッダーの簡略化」が効かない問題を修正しました（フォローしているリストは v1.55.2 で修正済みです）。
+- 🚀 機能改善: 不具合の報告に添付される「画面構造の診断情報」に、リストページの画面構成（タグや属性の並びのみ。本文・表示名などは含みません）を記録するようにしました。
+
 ### v1.55.2 (2026/12/20)
 - 🐛 バグ修正: X側で新しいWeb版の画面構成が再度変更されたため、「リストヘッダーの簡略化」が再び効かなくなっていた問題を修正しました。
 - 🐛 バグ修正: 新しいWeb版になったアカウントで「左側メニューの非表示」をONにしても、カラム上部の「アカウントアイコン／Xロゴ／購入する」の帯が表示されたままになる問題を修正しました（その下の「おすすめ／フォロー中」のタブは表示されます）。
@@ -243,7 +247,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 ## 🚀 How to Use
 
 ### Download
-* [v1.55.2(2026.12.20)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.3(2026.12.20)](https://github.com/mashersan/XColumn/releases)
 ### Basic Operations
 1.  Run `XColumn.exe`.
 2.  **Profiles**: Create a new profile with the "New" button if needed (the Default profile is also available).
@@ -288,6 +292,10 @@ To use Chrome Web Store extensions in XColumn, add them using one of the followi
 5.  Build and run.
 
 ## Update History
+### v1.55.3 (2026/12/20)
+- 🐛 Bug fix: Fixed an issue on accounts using the new X web app where "Simplify list header" did not work for lists you created yourself (lists you follow were already fixed in v1.55.2).
+- 🚀 Improvement: The "page structure diagnostics" attached to bug reports now record the layout of list pages (only the arrangement of tags and attributes; no post text or display names).
+
 ### v1.55.2 (2026/12/20)
 - 🐛 Bug fix: X changed the layout of its new web app again, which caused "Simplify list header" to stop working once more. This has been fixed.
 - 🐛 Bug fix: Fixed an issue on accounts using the new X web app where the strip with the account icon, X logo and "Subscribe" stayed visible at the top of columns even with "Hide left menu" turned ON (the "For you / Following" tabs below it remain visible).
