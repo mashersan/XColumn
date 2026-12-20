@@ -38,9 +38,10 @@ namespace XColumn.Scripts
                   リストページかどうかは C# 側（ApplyCustomCss の url.Contains(""/lists/"")）で判定済み。 */
             /* リスト情報ブロック（バナー・リスト名・作成者・メンバー/フォロワー・フォローボタン）
                ※ data-cpft-timeline は2026/12/20頃に廃止されたため使わない。
-                 「メンバー」リンクを含み、投稿・投稿一覧(ul)・上部バーを含まない div を対象にする。
-                 投稿本文中の /members リンクで投稿自体が消えないよう、投稿とその内側は除外する。 */
-            main div:has(a[href$='/members']):not(:has([role='article'], ul, [data-top-chrome])):not([role='article']):not([role='article'] *) { display: none !important; }
+                 リストの「メンバー」または「フォロワー」リンクを含み、投稿・投稿一覧(ul)・上部バーを含まない div を対象にする。
+                 自分で作ったリストではメンバーのリンクが /members/suggested になるため、/members で終わる条件にはしない。
+                 投稿本文中のリンクで投稿自体が消えないよう、投稿とその内側は除外する。 */
+            main div:has(a[href*='/lists/'][href$='/subscribers'], a[href*='/lists/'][href*='/members']):not(:has([role='article'], ul, [data-top-chrome])):not([role='article']):not([role='article'] *) { display: none !important; }
             /* 上部バーの「戻る」ボタン（言語に依存しないよう位置で指定。狭幅/広幅の2系統どちらも対象） */
             main [data-top-chrome] > div > div:first-child > button { display: none !important; }
         ";
@@ -1043,7 +1044,7 @@ namespace XColumn.Scripts
                     timelineItem:     q('[data-cpft-timeline] li[data-index]'),
                     postArticle:      q('[role=""article""][data-href]'),
                     topChrome:        q('main [data-top-chrome]'),
-                    listInfo:         q('main div:has(a[href$=""/members""]):not(:has([role=""article""], ul, [data-top-chrome])):not([role=""article""]):not([role=""article""] *)'),
+                    listInfo:         q('main div:has(a[href*=""/lists/""][href$=""/subscribers""], a[href*=""/lists/""][href*=""/members""]):not(:has([role=""article""], ul, [data-top-chrome])):not([role=""article""]):not([role=""article""] *)'),
                     pageHeaderStrip:  q('[data-page-header] > div:has(> a[href=""/home""])'),
                     accountMenuBtn:   q('[data-page-header] button:has(.x-avatar)')
                 };
@@ -1073,6 +1074,26 @@ namespace XColumn.Scripts
                     .filter(t => !/\d{6,}/.test(t))   // ID入りのtestidは除外
                     .slice(0, 400);
 
+                // リストページの構造解析用: main 内の骨組み（タグ・role・data属性名・マスク済みリンク先のみ）。
+                // 投稿の中は展開せず、テキスト・ラベル・class は収集しない。
+                const mainSkeleton = [];
+                const walkS = (el, depth) => {
+                    if (mainSkeleton.length >= 150 || depth > 20) return;
+                    const tag = el.tagName.toLowerCase();
+                    if (['script', 'style', 'svg', 'path', 'noscript'].includes(tag)) return;
+                    let s = tag;
+                    const role = el.getAttribute('role');
+                    if (role) s += '[role=' + role + ']';
+                    const da = [...el.attributes].map(a => a.name).filter(n => n.startsWith('data-'));
+                    if (da.length) s += '{' + da.join(',') + '}';
+                    if (tag === 'a') s += ' href=' + maskHref(el.getAttribute('href'));
+                    mainSkeleton.push('  '.repeat(depth) + s);
+                    if (role === 'article') return;
+                    [...el.children].slice(0, 10).forEach(c => walkS(c, depth + 1));
+                };
+                const mainEl = document.querySelector('main');
+                if (mainEl && location.pathname.indexOf('/lists/') >= 0) walkS(mainEl, 0);
+
                 // XColumnが注入したCSSが存在し、ルールが有効になっているか（CSPやhead書き換えで消えていないか）
                 const xcStyle = document.getElementById('xcolumn-custom-style');
                 let xcRules = -1;
@@ -1085,6 +1106,7 @@ namespace XColumn.Scripts
                     nextData: !!document.getElementById('__NEXT_DATA__'),
                     bodyClass: (document.body && document.body.className || '').toString().slice(0, 200),
                     checks: checks,
+                    mainSkeleton: mainSkeleton,
                     landmarks: landmarks,
                     navLinks: navLinks,
                     testids: testids
