@@ -1102,11 +1102,8 @@ namespace XColumn.Views
                     cssToInject += ScriptDefinitions.GetMediaScaleCss(scale) + "\n";
                 }
 
-                // 6. ユーザー定義のカスタムCSS
-                if (!string.IsNullOrEmpty(_customCss))
-                {
-                    cssToInject += _customCss + "\n";
-                }
+                // 6. ユーザー定義のカスタムCSSは別のstyle要素（xcolumn-user-style）に入れる（末尾の 9. を参照）。
+                //    同じstyle要素に連結すると、カスタムCSSの括弧の閉じ忘れ等で後ろの表示オプションのCSSまで無効になるため。
 
                 // 7. 表示オプション (ヘッダー、サイドバーなどの非表示)
                 bool isXDomain = !string.IsNullOrEmpty(url) && (url.Contains("twitter.com") || url.Contains("x.com"));
@@ -1134,7 +1131,7 @@ namespace XColumn.Views
                 }
 
                 // 8. 注入するCSSがない場合は処理を中止
-                if (string.IsNullOrEmpty(cssToInject))
+                if (string.IsNullOrEmpty(cssToInject) && string.IsNullOrEmpty(_customCss))
                 {
                     Logger.Log("[CSS] Result: Aborted (No CSS to inject)");
                     return;
@@ -1145,6 +1142,11 @@ namespace XColumn.Views
                 // ScriptDefinitionsのヘルパーで注入用スクリプトを生成して実行
                 string script = ScriptDefinitions.GetCssInjectionScript(cssToInject);
                 await webView.ExecuteScriptAsync(script);
+
+                // 9. ユーザー定義のカスタムCSS（XColumnのCSSより後ろの、独立したstyle要素に入れる）
+                //    空の場合も実行して、以前入れたカスタムCSSを消す
+                string userScript = ScriptDefinitions.GetCssInjectionScript(_customCss ?? "", "xcolumn-user-style");
+                await webView.ExecuteScriptAsync(userScript);
             }
             catch (Exception ex)
             {
@@ -1358,6 +1360,15 @@ namespace XColumn.Views
             if (uri.StartsWith("chrome-extension://", StringComparison.OrdinalIgnoreCase))
             {
                 Dispatcher.InvokeAsync(() => EnterFocusMode(uri));
+                return;
+            }
+
+            // http(s) 以外（about:blank 等）は外部に渡さない。
+            // 新Web版の動画PiPボタンは about:blank の新規ウィンドウを要求するため、
+            // そのまま既定のブラウザへ渡すと Windows の「アプリを取得してこの 'about' リンクを開く」が出てしまう。
+            if (!IsValidHttpUrl(uri))
+            {
+                Logger.Log($"[NewWindow] Ignored non-http uri: {uri}");
                 return;
             }
 

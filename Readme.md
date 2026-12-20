@@ -50,7 +50,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 ## 🚀 使い方
 
 ### ダウンロード
-* [v1.55.1(2026.12.18)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.2(2026.12.20)](https://github.com/mashersan/XColumn/releases)
 ### 基本操作
 1.  `XColumn.exe` を実行します。
 2.  **プロファイル**: 必要に応じて「新規」ボタンでプロファイルを作成します（デフォルトでも使用可能です）。
@@ -95,6 +95,13 @@ Chromeウェブストアの拡張機能をXColumnで使用するには、以下�
 5.  ビルドして実行します。
 
 ## 更新履歴
+### v1.55.2 (2026/12/20)
+- 🐛 バグ修正: X側で新しいWeb版の画面構成が再度変更されたため、「リストヘッダーの簡略化」が再び効かなくなっていた問題を修正しました。
+- 🐛 バグ修正: 新しいWeb版になったアカウントで「左側メニューの非表示」をONにしても、カラム上部の「アカウントアイコン／Xロゴ／購入する」の帯が表示されたままになる問題を修正しました（その下の「おすすめ／フォロー中」のタブは表示されます）。
+- 🐛 バグ修正: 新しいWeb版になったアカウントで動画のPiPボタンを押すと、Windowsの「アプリを取得してこの 'about' リンクを開く」ダイアログが表示される問題を修正しました。なお、新しいWeb版の動画のPiPボタンはXColumnでは使用できません。
+- 🐛 バグ修正: カスタムCSSを設定していると、「リストヘッダーの簡略化」や「左側メニューの非表示」などの表示オプションが効かなくなる場合がある問題を修正しました。カスタムCSSはXColumnの表示オプションとは別に適用されるようになり、記述に誤りがあっても他の設定に影響しません。また、特定の記号（${）を含むカスタムCSSが適用されない問題も修正しました。
+- 🚀 機能改善: 不具合の報告に添付される「画面構造の診断情報」に、XColumnのCSSが正しく適用されているかどうかを記録するようにしました。
+
 ### v1.55.1 (2026/12/18)
 - 🐛 バグ修正: 新しいWeb版になったアカウントで、設定のフォントサイズを指定していると、ポスト入力欄のカーソルが入力した文字とずれた位置に表示される問題を修正しました（見えている文字とカーソルで文字サイズ・行間が揃っていなかったことが原因です）。
 - 🐛 バグ修正: 新しいWeb版になったアカウントで、「リスト(一覧)」から開いたリストや別プロファイルのリストカラムなど、ページ内の移動で表示したリストで「リストヘッダーの簡略化」が効かない場合がある問題を修正しました。
@@ -236,7 +243,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 ## 🚀 How to Use
 
 ### Download
-* [v1.55.1(2026.12.18)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.2(2026.12.20)](https://github.com/mashersan/XColumn/releases)
 ### Basic Operations
 1.  Run `XColumn.exe`.
 2.  **Profiles**: Create a new profile with the "New" button if needed (the Default profile is also available).
@@ -281,6 +288,13 @@ To use Chrome Web Store extensions in XColumn, add them using one of the followi
 5.  Build and run.
 
 ## Update History
+### v1.55.2 (2026/12/20)
+- 🐛 Bug fix: X changed the layout of its new web app again, which caused "Simplify list header" to stop working once more. This has been fixed.
+- 🐛 Bug fix: Fixed an issue on accounts using the new X web app where the strip with the account icon, X logo and "Subscribe" stayed visible at the top of columns even with "Hide left menu" turned ON (the "For you / Following" tabs below it remain visible).
+- 🐛 Bug fix: Fixed an issue on accounts using the new X web app where pressing the PiP button on a video showed the Windows dialog "Get an app to open this 'about' link". Note that the new web app's own video PiP button cannot be used in XColumn.
+- 🐛 Bug fix: Fixed an issue where setting a custom CSS could stop display options such as "Simplify list header" and "Hide left menu" from working. Custom CSS is now applied separately from XColumn's display options, so a mistake in it no longer affects other settings. Custom CSS containing the characters "${" is now applied correctly as well.
+- 🚀 Improvement: The "page structure diagnostics" attached to bug reports now record whether XColumn's CSS is applied correctly.
+
 ### v1.55.1 (2026/12/18)
 - 🐛 Bug fix: Fixed an issue on accounts using the new X web app where, with a font size set in Settings, the cursor in the post input box was shown out of place relative to the typed text (the visible text and the cursor did not share the same font size and line height).
 - 🐛 Bug fix: Fixed an issue on accounts using the new X web app where "Simplify list header" sometimes did not work for lists reached by in-page navigation, such as lists opened from "List(automatic transition)" or list columns from another profile.

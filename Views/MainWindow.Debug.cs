@@ -171,7 +171,8 @@ namespace XColumn.Views
             // 要約に載せる「XColumnが依存している主要セレクタ」（旧Web版 / 新Web版）
             string[] coreKeys = { "bannerHeader", "primaryColumn", "profileLink", "cellInnerDiv" };
             string[] listKeys = { "editListButton", "membersLink", "backButton" };
-            string[] newCoreKeys = { "appFrameNav", "cpftTimeline", "timelineItem", "postArticle" };
+            // ※ cpftTimeline / timelineItem は2026/12/20頃にX側で廃止されたため判定に使わない（記録のみ）
+            string[] newCoreKeys = { "appFrameNav", "postArticle" };
             string[] newListKeys = { "listInfo", "topChrome" };
 
             var results = new JsonArray();
@@ -244,7 +245,13 @@ namespace XColumn.Views
                         : (isList ? coreKeys.Concat(listKeys) : coreKeys);
                     var missing = keys.Where(k => CountOf(k) == 0).ToList();
 
-                    string head = $"#{colIndex} [{uiLabel}] {url} (body: {bodyClass})";
+                    // XColumnのCSSが注入・適用されているか（rules: -1 = 未注入または無効）
+                    var xcStyle = node["xcolumnStyle"]?.AsObject();
+                    bool stylePresent = xcStyle?["present"] is JsonValue sp && sp.TryGetValue<bool>(out bool spv) && spv;
+                    int styleRules = xcStyle?["rules"] is JsonValue sr && sr.TryGetValue<int>(out int srv) ? srv : -1;
+                    string cssLabel = !stylePresent ? "CSS:無し" : (styleRules > 0 ? $"CSS:{styleRules}件" : "CSS:無効");
+
+                    string head = $"#{colIndex} [{uiLabel}] {url} (body: {bodyClass}, {cssLabel})";
                     summary.Add(missing.Count == 0
                         ? $"{head}: OK"
                         : $"{head}: 未検出 = {string.Join(", ", missing)}");

@@ -18,6 +18,9 @@ namespace XColumn.Scripts
         /// </summary>
         public const string CssHideMenu = "header[role=\"banner\"] { display: none !important; } main[role=\"main\"] { align-items: flex-start !important; }"
             + " [data-app-frame-nav] { display: none !important; }"
+            // 新Web版の狭幅時、ホーム等の上部に出る「アカウントアイコン／Xロゴ／購入する」の帯（旧UIの左メニュー内にあった要素）。
+            // Xロゴ(a[href="/home"])を直接の子に持つ行だけを対象にし、その下のタブ（おすすめ／フォロー中）は残す。
+            + " [data-page-header] > div:has(> a[href=\"/home\"]) { display: none !important; }"
             + " [data-app-frame] > div { justify-content: flex-start !important; }";
 
         /// <summary>リストヘッダー（編集・メンバー・フォロワー等の見出し領域）を非表示にするCSS定義。</summary>
@@ -30,11 +33,14 @@ namespace XColumn.Scripts
             [data-testid='primaryColumn'] [data-testid='app-bar-back-button'] { display: none !important; }
             [data-testid='primaryColumn'] { padding-top: 0 !important; }
 
-            /* ---- 新Web版（data-cpft-timeline 構造） ---- */
+            /* ---- 新Web版 ---- */
             /* ※ body の class（List）はページ内遷移で更新されない場合があるため条件に使わない。
                   リストページかどうかは C# 側（ApplyCustomCss の url.Contains(""/lists/"")）で判定済み。 */
-            /* リスト情報ブロック（バナー・リスト名・作成者・メンバー/フォロワー・フォローボタン） */
-            [data-cpft-timeline] > div:has(a[href$='/members']) { display: none !important; }
+            /* リスト情報ブロック（バナー・リスト名・作成者・メンバー/フォロワー・フォローボタン）
+               ※ data-cpft-timeline は2026/12/20頃に廃止されたため使わない。
+                 「メンバー」リンクを含み、投稿・投稿一覧(ul)・上部バーを含まない div を対象にする。
+                 投稿本文中の /members リンクで投稿自体が消えないよう、投稿とその内側は除外する。 */
+            main div:has(a[href$='/members']):not(:has([role='article'], ul, [data-top-chrome])):not([role='article']):not([role='article'] *) { display: none !important; }
             /* 上部バーの「戻る」ボタン（言語に依存しないよう位置で指定。狭幅/広幅の2系統どちらも対象） */
             main [data-top-chrome] > div > div:first-child > button { display: none !important; }
         ";
@@ -1037,7 +1043,8 @@ namespace XColumn.Scripts
                     timelineItem:     q('[data-cpft-timeline] li[data-index]'),
                     postArticle:      q('[role=""article""][data-href]'),
                     topChrome:        q('main [data-top-chrome]'),
-                    listInfo:         q('[data-cpft-timeline] > div:has(a[href$=""/members""])'),
+                    listInfo:         q('main div:has(a[href$=""/members""]):not(:has([role=""article""], ul, [data-top-chrome])):not([role=""article""]):not([role=""article""] *)'),
+                    pageHeaderStrip:  q('[data-page-header] > div:has(> a[href=""/home""])'),
                     accountMenuBtn:   q('[data-page-header] button:has(.x-avatar)')
                 };
 
@@ -1066,8 +1073,14 @@ namespace XColumn.Scripts
                     .filter(t => !/\d{6,}/.test(t))   // ID入りのtestidは除外
                     .slice(0, 400);
 
+                // XColumnが注入したCSSが存在し、ルールが有効になっているか（CSPやhead書き換えで消えていないか）
+                const xcStyle = document.getElementById('xcolumn-custom-style');
+                let xcRules = -1;
+                try { xcRules = xcStyle && xcStyle.sheet ? xcStyle.sheet.cssRules.length : -1; } catch (e) { xcRules = -2; }
+
                 return JSON.stringify({
                     url: maskHref(location.href),
+                    xcolumnStyle: { present: !!xcStyle, inHead: !!(xcStyle && xcStyle.parentNode === document.head), rules: xcRules },
                     reactRoot: !!document.getElementById('react-root'),
                     nextData: !!document.getElementById('__NEXT_DATA__'),
                     bodyClass: (document.body && document.body.className || '').toString().slice(0, 200),
@@ -1249,12 +1262,14 @@ namespace XColumn.Scripts
         /// 指定CSSをページに注入するJavaScriptコードを生成します。
         /// </summary>
         /// <param name="cssToInject">注入するCSS文字列。</param>
-        public static string GetCssInjectionScript(string cssToInject)
+        public static string GetCssInjectionScript(string cssToInject, string elementId = "xcolumn-custom-style")
         {
-            if (string.IsNullOrEmpty(cssToInject)) return "";
+            // ※ 空文字は「既存のstyle要素の中身を空にする」用途で使うため、null のときだけ何もしない
+            if (cssToInject == null) return "";
 
-            // テンプレートリテラルへ安全に埋め込むためのエスケープ処理（バックスラッシュ・バッククォート・改行）
-            string safeCss = cssToInject.Replace("\\", "\\\\").Replace("`", "\\`").Replace("\r", "").Replace("\n", " ");
+            // テンプレートリテラルへ安全に埋め込むためのエスケープ処理（バックスラッシュ・バッククォート・${・改行）
+            // ${ をエスケープしないと、カスタムCSSに含まれていた場合にJSの埋め込み式として解釈され、注入全体が失敗する
+            string safeCss = cssToInject.Replace("\\", "\\\\").Replace("`", "\\`").Replace("${", "\\${").Replace("\r", "").Replace("\n", " ");
 
             return $@"
                 (function() {{
@@ -1267,10 +1282,10 @@ namespace XColumn.Scripts
                                 if (attempts < 10) setTimeout(injectXColumnStyle, 100);
                                 return;
                             }}
-                            let style = document.getElementById('xcolumn-custom-style');
+                            let style = document.getElementById('{elementId}');
                             if (!style) {{
                                 style = document.createElement('style');
-                                style.id = 'xcolumn-custom-style';
+                                style.id = '{elementId}';
                                 head.appendChild(style);
                             }}
                             style.textContent = `{safeCss}`;
