@@ -1331,44 +1331,79 @@ namespace XColumn.Scripts
 
             return $@"
                 (function() {{
-                    const ngWords = {wordsJson};
-    
-                    function checkAndHide(node) {{
-                        // ツイートの本文テキストを取得 (data-testid='tweetText')
-                        const tweetTextNode = node.querySelector('[data-testid=""tweetText""]');
-                        if (!tweetTextNode) return;
+                    // 最新のNGワードを保持（再実行時は監視を増やさず、単語だけ差し替えて全件を再判定する）
+                    window.__xcolumnNgWords = {wordsJson}.map(w => String(w).toLowerCase()).filter(w => w.length > 0);
 
-                        const text = tweetTextNode.innerText.toLowerCase();
-                        // いずれかのNGワードが含まれていれば非表示
-                        const isNg = ngWords.some(word => text.includes(word.toLowerCase()));
+                    // 投稿1件の単位（セル）
+                    //   旧Web版: [data-testid=cellInnerDiv]
+                    //   新Web版: 仮想リスト ul[data-virtualized] の li（data-index 付き）
+                    const CELL_SELECTOR = '[data-testid=""cellInnerDiv""], ul[data-virtualized] > li[data-index]';
 
+                    // 本文テキストの取得（旧: tweetText / 新: id が -text で終わる要素。引用元の本文も含む）
+                    function getText(cell) {{
+                        const nodes = cell.querySelectorAll('[data-testid=""tweetText""], [role=""article""] [id$=""-text""]');
+                        let text = '';
+                        nodes.forEach(n => {{ text += ' ' + (n.innerText || n.textContent || ''); }});
+                        return text.toLowerCase();
+                    }}
+
+                    function checkAndHide(cell) {{
+                        const words = window.__xcolumnNgWords || [];
+                        const text = getText(cell);
+                        if (!text.trim()) return;   // 本文がまだ描画されていない（後で再判定される）
+
+                        const isNg = words.some(word => text.includes(word));
                         if (isNg) {{
-                            // nodeはcellInnerDivなので、その中身を非表示にする
-                            node.style.display = 'none';
-                            console.log('[XColumn] Hidden tweet containing NG word.');
+                            if (cell.style.display !== 'none') {{
+                                cell.style.display = 'none';
+                                cell.setAttribute('data-xcolumn-ng', '1');
+                                console.log('[XColumn] Hidden tweet containing NG word.');
+                            }}
+                        }} else if (cell.getAttribute('data-xcolumn-ng') === '1') {{
+                            // NGワードの削除や、仮想リストで別の投稿に入れ替わった場合は表示に戻す
+                            cell.style.display = '';
+                            cell.removeAttribute('data-xcolumn-ng');
                         }}
                     }}
 
                     // 既存のツイートをチェック
-                    document.querySelectorAll('[data-testid=""cellInnerDiv""]').forEach(checkAndHide);
+                    document.querySelectorAll(CELL_SELECTOR).forEach(checkAndHide);
 
-                    // 新しいツイートを監視
-                    const observer = new MutationObserver((mutations) => {{
+                    // 監視は1つだけ（スクリプトが再実行されても増やさない）
+                    if (window.__xcolumnNgObserver) return;
+
+                    // 追加・変更されたノードが属するセルを判定する（新Web版はセルの中身が後から描画されるため）
+                    const pending = new Set();
+                    let scheduled = false;
+                    function enqueue(el) {{
+                        const cell = el.closest ? el.closest(CELL_SELECTOR) : null;
+                        if (cell) pending.add(cell);
+                        if (el.querySelectorAll) el.querySelectorAll(CELL_SELECTOR).forEach(c => pending.add(c));
+                        if (!scheduled) {{
+                            scheduled = true;
+                            requestAnimationFrame(() => {{
+                                scheduled = false;
+                                const cells = [...pending];
+                                pending.clear();
+                                cells.forEach(checkAndHide);
+                            }});
+                        }}
+                    }}
+
+                    window.__xcolumnNgObserver = new MutationObserver((mutations) => {{
                         mutations.forEach((mutation) => {{
+                            if (mutation.type === 'characterData') {{
+                                if (mutation.target.parentElement) enqueue(mutation.target.parentElement);
+                                return;
+                            }}
                             mutation.addedNodes.forEach((node) => {{
-                                if (node.nodeType === 1 && node.querySelector) {{
-                                    // 追加されたノード自体がセルか、内部にセルを持つか
-                                    if (node.getAttribute('data-testid') === 'cellInnerDiv') {{
-                                        checkAndHide(node);
-                                    }} else {{
-                                        node.querySelectorAll('[data-testid=""cellInnerDiv""]').forEach(checkAndHide);
-                                    }}
-                                }}
+                                if (node.nodeType === 1) enqueue(node);
+                                else if (node.nodeType === 3 && node.parentElement) enqueue(node.parentElement);
                             }});
                         }});
                     }});
 
-                    observer.observe(document.body, {{ childList: true, subtree: true }});
+                    window.__xcolumnNgObserver.observe(document.body, {{ childList: true, subtree: true, characterData: true }});
                 }})();
                 ";
         }

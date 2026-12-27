@@ -50,7 +50,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 ## 🚀 使い方
 
 ### ダウンロード
-* [v1.55.3(2026.12.20)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.4(2026.12.28)](https://github.com/mashersan/XColumn/releases)
 ### 基本操作
 1.  `XColumn.exe` を実行します。
 2.  **プロファイル**: 必要に応じて「新規」ボタンでプロファイルを作成します（デフォルトでも使用可能です）。
@@ -95,6 +95,10 @@ Chromeウェブストアの拡張機能をXColumnで使用するには、以下�
 5.  ビルドして実行します。
 
 ## 更新履歴
+### v1.55.4 (2026/12/28)
+- 🐛 バグ修正: 新しいWeb版になったアカウントで、NGワードを含むポストが非表示にならない問題を修正しました。引用元のポストの本文もNGワードの判定対象になります。
+- 🐛 バグ修正: NGワードを追加・削除したときの反映処理を見直しました。NGワードから削除した語を含むポストは表示に戻るようになり、NGワードを何度も追加した際に処理が重くなっていく問題も解消しています。
+
 ### v1.55.3 (2026/12/20)
 - 🐛 バグ修正: 新しいWeb版になったアカウントで、自分で作成したリストでは「リストヘッダーの簡略化」が効かない問題を修正しました（フォローしているリストは v1.55.2 で修正済みです）。
 - 🚀 機能改善: 不具合の報告に添付される「画面構造の診断情報」に、リストページの画面構成（タグや属性の並びのみ。本文・表示名などは含みません）を記録するようにしました。
@@ -247,7 +251,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 ## 🚀 How to Use
 
 ### Download
-* [v1.55.3(2026.12.20)](https://github.com/mashersan/XColumn/releases)
+* [v1.55.4(2026.12.28)](https://github.com/mashersan/XColumn/releases)
 ### Basic Operations
 1.  Run `XColumn.exe`.
 2.  **Profiles**: Create a new profile with the "New" button if needed (the Default profile is also available).
@@ -292,6 +296,10 @@ To use Chrome Web Store extensions in XColumn, add them using one of the followi
 5.  Build and run.
 
 ## Update History
+### v1.55.4 (2026/12/28)
+- 🐛 Bug fix: Fixed an issue on accounts using the new X web app where posts containing muted words were not hidden. The text of quoted posts is now checked against muted words as well.
+- 🐛 Bug fix: Reworked how changes to muted words are applied. Posts containing a word you removed from your muted words now reappear, and the app no longer gets heavier each time you add a muted word.
+
 ### v1.55.3 (2026/12/20)
 - 🐛 Bug fix: Fixed an issue on accounts using the new X web app where "Simplify list header" did not work for lists you created yourself (lists you follow were already fixed in v1.55.2).
 - 🚀 Improvement: The "page structure diagnostics" attached to bug reports now record the layout of list pages (only the arrangement of tags and attributes; no post text or display names).
