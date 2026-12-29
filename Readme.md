@@ -25,7 +25,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 * **休止モード（💤）＆ API制限の自動制御**: カラム上部の💤ボタンで、重いページを一時的に軽量な待機画面へ置き換えてメモリを解放できます。さらに X のAPI制限（HTTP 429）対策として、各カラムのAPI残数を監視し、残数が少なくなると自動更新を一時停止して取得済みのタイムライン表示を保持し、制限が解除される時刻になると自動で更新を再開します。残数の状態はカラム上部のアイコン（残僅少＝⚠／停止中＝🚫）で確認できます。（この自動制御は設定でOFFにできます）
 * **オフタイマー (自動終了)**: アプリがバックグラウンド（非アクティブ）の状態が指定時間続くと、自動でアプリを終了させることができます。
 * **カラム設定の集約**: カラムごとの設定（RT非表示、自動更新など）を歯車メニュー内に格納し、カラム幅を狭くしてもレイアウトが崩れない省スペース設計を採用しています。
-* **キーボードショートカット**: 矢印キーでのカラム移動、Ctrl + 数字キーでのジャンプ、PageUp/Downでのスクロール操作に対応。
+* **キーボードショートカット**: 矢印キーでのカラム移動、Ctrl + 数字キーでのジャンプ、PageUp/Downでのスクロール操作に対応。矢印キーでのカラム移動は設定でOFFにできます。
 * **アクティブ時タイマー停止**: アプリを操作している間は自動更新タイマーを止め、TLが勝手に流れるのを防ぎます。
 * **アプリ内音量一括管理**: カラム内の動画や音声のボリュームを、ツールバーのスライダーで一括調整できます。
 * **ウィンドウ・スナップ**: ウィンドウを移動する際、他のXColumnウィンドウや画面端にピタッと吸着します。
@@ -50,7 +50,7 @@ TweetDeck（旧）風のシンプルなマルチカラム型クライアント�
 ## 🚀 使い方
 
 ### ダウンロード
-* [v1.55.4(2026.12.28)](https://github.com/mashersan/XColumn/releases)
+* [v1.56.0(2026.12.29)](https://github.com/mashersan/XColumn/releases)
 ### 基本操作
 1.  `XColumn.exe` を実行します。
 2.  **プロファイル**: 必要に応じて「新規」ボタンでプロファイルを作成します（デフォルトでも使用可能です）。
@@ -95,6 +95,10 @@ Chromeウェブストアの拡張機能をXColumnで使用するには、以下�
 5.  ビルドして実行します。
 
 ## 更新履歴
+### v1.56.0 (2026/12/29)
+- ⚙ 設定追加: 設定→動作に「左右の矢印キーでカラムを移動する」を追加しました（既定ON）。OFFにすると、左右の矢印キーはページ内の操作（文字入力中のカーソル移動など）にのみ使われます。PageUp/PageDownやCtrl + 数字キーでの操作は引き続き使えます。
+- 🐛 バグ修正: チャットでメッセージを入力中に左右の矢印キーを押すと、文字入力のカーソルが動かずにカラムが移動してしまう問題を修正しました（チャット画面が埋め込み表示に変わり、入力中であることを判定できていなかったことが原因です）。
+
 ### v1.55.4 (2026/12/28)
 - 🐛 バグ修正: 新しいWeb版になったアカウントで、NGワードを含むポストが非表示にならない問題を修正しました。引用元のポストの本文もNGワードの判定対象になります。
 - 🐛 バグ修正: NGワードを追加・削除したときの反映処理を見直しました。NGワードから削除した語を含むポストは表示に戻るようになり、NGワードを何度も追加した際に処理が重くなっていく問題も解消しています。
@@ -226,7 +230,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 * **Suspend mode (💤) & automatic rate-limit control**: Use the 💤 button at the top of a column to temporarily replace heavy pages with a lightweight standby screen and free up memory. In addition, to deal with X's API rate limit (HTTP 429), XColumn monitors each column's remaining API quota and pauses auto-refresh when it runs low, keeping the already-loaded timeline visible, then automatically resumes when the limit resets. The status is shown by header icons (low = ⚠ / paused = 🚫). (This automatic control can be turned off in Settings.)
 * **Off-Timer (Auto Shutdown)**: Automatically shut down the app after it stays in the background (inactive) for a specified period.
 * **Consolidated column settings**: Per-column settings (Hide RT, auto-refresh, etc.) are stored inside the gear menu — a space-saving design that keeps the layout from breaking even when a column is made narrow.
-* **Keyboard shortcuts**: Move between columns with the arrow keys, jump with Ctrl + number keys, and scroll with PageUp/PageDown.
+* **Keyboard shortcuts**: Move between columns with the arrow keys, jump with Ctrl + number keys, and scroll with PageUp/PageDown. Moving between columns with the arrow keys can be turned off in Settings.
 * **Pause timer while active**: While you are operating the app, the auto-refresh timer is paused to prevent the timeline from scrolling on its own.
 * **In-app volume control**: Adjust the volume of videos and audio across all columns at once with the slider in the toolbar.
 * **Window Snap**: When moving a window, it snaps neatly to other XColumn windows or to the screen edges.
@@ -251,7 +255,7 @@ A simple multi-column client inspired by (old) TweetDeck. It does not use the X 
 ## 🚀 How to Use
 
 ### Download
-* [v1.55.4(2026.12.28)](https://github.com/mashersan/XColumn/releases)
+* [v1.56.0(2026.12.29)](https://github.com/mashersan/XColumn/releases)
 ### Basic Operations
 1.  Run `XColumn.exe`.
 2.  **Profiles**: Create a new profile with the "New" button if needed (the Default profile is also available).
@@ -296,6 +300,10 @@ To use Chrome Web Store extensions in XColumn, add them using one of the followi
 5.  Build and run.
 
 ## Update History
+### v1.56.0 (2026/12/29)
+- ⚙ Added setting: Added "Move between columns with the Left/Right arrow keys" to Settings -> Behavior (ON by default). When OFF, the Left/Right arrow keys are only used within the page (such as moving the cursor while typing). PageUp/PageDown and Ctrl + number keys keep working as before.
+- 🐛 Bug fix: Fixed an issue where pressing the Left/Right arrow keys while typing a message in Chat moved to another column instead of moving the text cursor (Chat is now shown as an embedded view, and XColumn could not tell that you were typing).
+
 ### v1.55.4 (2026/12/28)
 - 🐛 Bug fix: Fixed an issue on accounts using the new X web app where posts containing muted words were not hidden. The text of quoted posts is now checked against muted words as well.
 - 🐛 Bug fix: Reworked how changes to muted words are applied. Posts containing a word you removed from your muted words now reappear, and the app no longer gets heavier each time you add a muted word.

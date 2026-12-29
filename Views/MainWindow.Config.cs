@@ -198,6 +198,7 @@ namespace XColumn.Views
             settings.IgnoreRateLimit429 = _ignoreRateLimit429;
             settings.ShowRateLimit429Screen = _showRateLimit429Screen;
             settings.KeepUnreadPosition = _keepUnreadPosition;
+            settings.EnableArrowKeyColumnNav = _enableArrowKeyColumnNav;
             settings.ShowRateLimitRemaining = _showRateLimitRemaining;
             settings.EnableWindowSnap = _enableWindowSnap;
             settings.ScrollTopTolerance = _scrollTopTolerance;
@@ -338,6 +339,7 @@ namespace XColumn.Views
             _ignoreRateLimit429 = newSettings.IgnoreRateLimit429;
             _showRateLimit429Screen = newSettings.ShowRateLimit429Screen;
             _keepUnreadPosition = newSettings.KeepUnreadPosition;
+            _enableArrowKeyColumnNav = newSettings.EnableArrowKeyColumnNav;
             _showRateLimitRemaining = newSettings.ShowRateLimitRemaining;
             _enableWindowSnap = newSettings.EnableWindowSnap;
             _scrollTopTolerance = newSettings.ScrollTopTolerance >= 0 ? newSettings.ScrollTopTolerance : 50;

@@ -194,6 +194,11 @@
                                    FontWeight="Bold" 
                                    Margin="0,0,0,8" 
                                    Foreground="{DynamicResource SystemControlPageTextBaseHighBrush}"/>
+                        <CheckBox Name="EnableArrowKeyColumnNavCheckBox" 
+                                  Content="{x:Static p:Resources.Settings_ArrowKeyColumnNav}" 
+                                  Margin="10,0,0,8"
+                                  IsChecked="{Binding EnableArrowKeyColumnNav}" 
+                                  ToolTip="{x:Static p:Resources.Tooltip_ArrowKeyColumnNav}"/>
                         <CheckBox Name="UseSoftRefreshCheckBox" 
                                   Content="{x:Static p:Resources.Settings_SoftRefresh}" 
                                   Margin="10,0,0,8"

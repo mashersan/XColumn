@@ -1151,4 +1151,10 @@ X のAPI制限(429)に陥りにくくなるかもしれません。</value>
   <data name="BugReport_DomSection" xml:space="preserve">
     <value>画面構造の診断</value>
   </data>
+  <data name="Settings_ArrowKeyColumnNav" xml:space="preserve">
+    <value>左右の矢印キーでカラムを移動する</value>
+  </data>
+  <data name="Tooltip_ArrowKeyColumnNav" xml:space="preserve">
+    <value>OFFにすると、左右の矢印キーはページ内の操作（文字入力時のカーソル移動など）にのみ使われます。</value>
+  </data>
 </root>

@@ -169,6 +169,11 @@ namespace XColumn.Models
         public bool KeepUnreadPosition { get; set; } = false;
 
         /// <summary>
+        /// 左右の矢印キーでカラムを移動するかどうか（既定: 有効）。
+        /// </summary>
+        public bool EnableArrowKeyColumnNav { get; set; } = true;
+
+        /// <summary>
         /// カラムヘッダーにAPI残数を表示するか。]</summary>
         public bool ShowRateLimitRemaining { get; set; } = false;
 

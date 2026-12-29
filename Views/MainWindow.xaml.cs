@@ -187,6 +187,11 @@ namespace XColumn.Views
         private bool _keepUnreadPosition = false;
 
         /// <summary>
+        /// 左右の矢印キーでカラムを移動するか。
+        /// </summary>
+        private bool _enableArrowKeyColumnNav = true;
+
+        /// <summary>
         /// レート制限の残りリクエスト数をツールチップ等に表示するか。
         /// </summary>
         private bool _showRateLimitRemaining = false;
@@ -1106,8 +1111,9 @@ namespace XColumn.Views
             bool handled = true;
             switch (e.Key)
             {
-                case Key.Left: MoveColumnFocus(-1); break;
-                case Key.Right: MoveColumnFocus(1); break;
+                // 設定で無効にしている場合は処理せず、キーをWeb側へ渡す
+                case Key.Left: if (_enableArrowKeyColumnNav) MoveColumnFocus(-1); else handled = false; break;
+                case Key.Right: if (_enableArrowKeyColumnNav) MoveColumnFocus(1); else handled = false; break;
                 case Key.PageUp: ScrollSelectedColumnVertical(true); break;
                 case Key.PageDown: ScrollSelectedColumnVertical(false); break;
 

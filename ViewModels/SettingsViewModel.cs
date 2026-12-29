@@ -172,6 +172,7 @@ namespace XColumn.ViewModels
         /// 未読位置を保持するか。
         /// </summary>
         [ObservableProperty] private bool keepUnreadPosition;
+        [ObservableProperty] private bool enableArrowKeyColumnNav;
 
         /// <summary>
         /// API制限(429)の残り回数を表示するか。
@@ -381,6 +382,7 @@ namespace XColumn.ViewModels
                 CustomCss = currentSettings.CustomCss,
                 ServerCheckIntervalMinutes = currentSettings.ServerCheckIntervalMinutes,
                 KeepUnreadPosition = currentSettings.KeepUnreadPosition,
+                EnableArrowKeyColumnNav = currentSettings.EnableArrowKeyColumnNav,
                 ShowRateLimitRemaining = currentSettings.ShowRateLimitRemaining,
                 AutoShutdownEnabled = currentSettings.AutoShutdownEnabled,
                 AutoShutdownMinutes = currentSettings.AutoShutdownMinutes,
@@ -458,6 +460,7 @@ namespace XColumn.ViewModels
             IgnoreRateLimit429 = currentSettings.IgnoreRateLimit429;
             ShowRateLimit429Screen = currentSettings.ShowRateLimit429Screen;
             KeepUnreadPosition = currentSettings.KeepUnreadPosition;
+            EnableArrowKeyColumnNav = currentSettings.EnableArrowKeyColumnNav;
             ShowRateLimitRemaining = currentSettings.ShowRateLimitRemaining;
             EnableWindowSnap = currentSettings.EnableWindowSnap;
             ScrollTopToleranceText = currentSettings.ScrollTopTolerance.ToString();
@@ -538,6 +541,7 @@ namespace XColumn.ViewModels
             _result.IgnoreRateLimit429 = IgnoreRateLimit429;
             _result.ShowRateLimit429Screen = ShowRateLimit429Screen;
             _result.KeepUnreadPosition = KeepUnreadPosition;
+            _result.EnableArrowKeyColumnNav = EnableArrowKeyColumnNav;
             _result.ShowRateLimitRemaining = ShowRateLimitRemaining;
             _result.EnableWindowSnap = EnableWindowSnap;
             _result.ScrollTopTolerance = (int.TryParse(ScrollTopToleranceText, out int tolerance) && tolerance >= 0) ? tolerance : 50;
@@ -697,6 +701,7 @@ namespace XColumn.ViewModels
             _result.IgnoreRateLimit429 = IgnoreRateLimit429;
             _result.ShowRateLimit429Screen = ShowRateLimit429Screen;
             _result.KeepUnreadPosition = KeepUnreadPosition;
+            _result.EnableArrowKeyColumnNav = EnableArrowKeyColumnNav;
             _result.ShowRateLimitRemaining = ShowRateLimitRemaining;
             _result.EnableWindowSnap = EnableWindowSnap;
             _result.ScrollTopTolerance = (int.TryParse(ScrollTopToleranceText, out int tolerance) && tolerance >= 0) ? tolerance : 50;

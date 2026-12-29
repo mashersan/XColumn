@@ -1152,4 +1152,10 @@ Please do not include personal information such as account names or passwords.</
   <data name="BugReport_DomSection" xml:space="preserve">
     <value>Page structure diagnostics</value>
   </data>
+  <data name="Settings_ArrowKeyColumnNav" xml:space="preserve">
+    <value>Move between columns with the Left/Right arrow keys</value>
+  </data>
+  <data name="Tooltip_ArrowKeyColumnNav" xml:space="preserve">
+    <value>When OFF, the Left/Right arrow keys are only used within the page (such as moving the cursor while typing).</value>
+  </data>
 </root>

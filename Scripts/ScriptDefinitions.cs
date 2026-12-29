@@ -320,13 +320,24 @@ namespace XColumn.Scripts
                 if (window.xColumnInputDetector) return;
                 window.xColumnInputDetector = true;
                 let isComposing = false;
+                // Shadow DOM の中にフォーカスがある場合は、実際にフォーカスされている要素までたどる
+                function deepActiveElement() {
+                    let el = document.activeElement;
+                    while (el && el.shadowRoot && el.shadowRoot.activeElement) el = el.shadowRoot.activeElement;
+                    return el;
+                }
                 function notify() {
-                    const el = document.activeElement;
-                    const isInput = isComposing || (el && (['INPUT', 'TEXTAREA'].includes(el.tagName) || el.isContentEditable));
+                    const el = deepActiveElement();
+                    // IFRAME: チャット（xchat の埋め込み表示）などは入力欄が iframe の中にあり、
+                    // 親ページからは iframe 要素にフォーカスがあるようにしか見えないため、入力中とみなす
+                    const isInput = !!(isComposing || (el && (['INPUT', 'TEXTAREA', 'IFRAME'].includes(el.tagName) || el.isContentEditable)));
                     window.chrome.webview.postMessage(JSON.stringify({ type: 'inputState', val: isInput }));
                 }
                 document.addEventListener('focus', notify, true);
                 document.addEventListener('blur', notify, true);
+                // フォーカスが iframe の中へ移る・戻るときは親ページの focus/blur が発生しないため、window 側でも検知する
+                window.addEventListener('blur', () => setTimeout(notify, 0));
+                window.addEventListener('focus', () => setTimeout(notify, 0));
                 document.addEventListener('compositionstart', () => { isComposing = true; notify(); }, true);
                 document.addEventListener('compositionend', () => { isComposing = false; notify(); }, true);
                 notify();

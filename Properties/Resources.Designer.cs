@@ -3066,5 +3066,23 @@ namespace XColumn.Properties {
                 return ResourceManager.GetString("BugReport_DomSection", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   左右の矢印キーでカラムを移動する に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Settings_ArrowKeyColumnNav {
+            get {
+                return ResourceManager.GetString("Settings_ArrowKeyColumnNav", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   OFFにすると、左右の矢印キーはページ内の操作（文字入力時のカーソル移動など）にのみ使われます。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Tooltip_ArrowKeyColumnNav {
+            get {
+                return ResourceManager.GetString("Tooltip_ArrowKeyColumnNav", resourceCulture);
+            }
+        }
     }
 }
